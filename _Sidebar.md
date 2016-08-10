@@ -1,5 +1,5 @@
 **Usage**
-*[[Installation]]
+* [[Installation]]
 
 **Development**
 * [[Release Process]]
