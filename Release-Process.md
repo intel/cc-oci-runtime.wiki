@@ -1,4 +1,4 @@
-# Continuous Integration (CI) Process
+# Continuous Integration (CI)
 
 [Travis](travis-ci.org/01org/cc-oci-runtime) is employed for our CI process. Every commit to the `master` branch is tested by Travis to ensure the code builds and all unit and functional tests in the `tests/` directory in the git repository pass successfully.
 
