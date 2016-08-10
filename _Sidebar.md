@@ -1,6 +1,6 @@
 **Usage**
 
 **Development**
-* [[Continuous Integration]]
+* [[Release Process]]
 
 **Architecture**
