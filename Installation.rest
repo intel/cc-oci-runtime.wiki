@@ -87,22 +87,6 @@ Install Clear Containers bundle
 
     sudo swupd bundle-add containers-basic
 
-Check QEMU-lite
-~~~~~~~~~~~~~~~
-
-`Clear Containers`_ uses an optimised version of `QEMU`_ called `QEMU-lite`_
-You can now check that the `QEMU-lite`_ package is installed and functioning:
-
-  ::
-
-    # qemu-lite-system-x86_64 --version
-    QEMU emulator version 2.6.0, Copyright (c) 2003-2008 Fabrice Bellard
-
-    # qemu-lite-system-x86_64 --machine help | grep pc-lite
-    pc-lite Light weight PC (alias of pc-lite-2.6)
-
-    pc-lite-2.6Light weight PC
-
 Add your user to the KVM and Docker groups
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -122,13 +106,20 @@ Then run the following commands to add those group ids to your active login sess
 Docker on Clear Linux
 ~~~~~~~~~~~~~~~~~~~~~
 
-Docker_ on `Clear Linux`  provides 2 service files to start the daemon, and only one will be enabled.
+Docker_ on `Clear Linux`_  provides 2 service files to start the daemon, and only one will be enabled.
 
 - docker.service (``runc``)
 - docker-cor.service (``cc-oci-runtime``)
 
 If you are running `Clear Linux`_ on baremetal or on a VM with `Nested Virtualization`_ activated the service ``docker-cor`` will be launched and default runtime will be ``cc-oci-runtime``.
 If you are running `Clear Linux`_ on a VM without `Nested Virtualization`_ the service ``docker`` will be launched and default runtime will be ``runc``.
+
+After you install bundle ``containers-basic`` you'll need to start docker(s) services (don't worry only one of these will start and will do the checks for you) 
+
+  ::
+
+    sudo systemctl start docker
+    sudo systemctl start docker-cor
 
 To check which one of these are activated just run:
 
@@ -139,6 +130,9 @@ To check which one of these are activated just run:
     or
 
     sudo systemctl status docker-cor
+
+
+**Note:** In the next reboot the docker daemon will start automatically.
 
 Final Docker sanity check
 ~~~~~~~~~~~~~~~~~~~~~~~~~
