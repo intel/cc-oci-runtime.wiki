@@ -1,25 +1,13 @@
 1. Install the Clear Containers runtime, cc-oci-runtime:
-   
-a. 
 ```
 $ sudo dnf config-manager --add-repo http://download.opensuse.org/repositories/home:amshinde/Fedora_24/home:amshinde.repo
-```
-   
-b. 
-```
 $ sudo dnf install cc-oci-runtime linux-container
 ```
 
 2. Install docker 1.12
-
-   a. 
 ```
-sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testing/fedora/24
-```
-
-   b. 
-```
-sudo dnf install docker-engine
+$ sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testing/fedora/24
+$ sudo dnf install docker-engine
 ```
 
 3. Configure docker to be able to run Clear Containers
