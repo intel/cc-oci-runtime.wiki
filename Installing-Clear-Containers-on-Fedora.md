@@ -21,5 +21,4 @@ Environment=socks_proxy=http://proxy-chain.intel.com:1080
 ```
    d. `$ sudo systemctl daemon-reload`
    e. `$ sudo systemctl restart docker`
-4.Run a container: 
-`$ sudo docker run -ti fedora bash`
+4.Run a container:  `$ sudo docker run -ti fedora bash`
