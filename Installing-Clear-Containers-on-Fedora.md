@@ -1,12 +1,20 @@
 1. Install cc-oci-runtime, please follow instructions in 
    
-a. `$ sudo dnf config-manager --add-repo http://download.opensuse.org/repositories/home:amshinde/Fedora_24/home:amshinde.repo`
+a. 
+```
+$ sudo dnf config-manager --add-repo http://download.opensuse.org/repositories/home:amshinde/Fedora_24/home:amshinde.repo
+```
    
-b. `$ sudo dnf install cc-oci-runtime linux-container`
+b. 
+```
+$ sudo dnf install cc-oci-runtime linux-container
+```
 
 2. Install docker 1.12
 
-   a. `sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testing/fedora/24`
+   a. ```
+sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testing/fedora/24
+```
 
    b. `sudo dnf install docker-engine`
 
