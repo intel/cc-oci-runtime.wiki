@@ -1,4 +1,4 @@
-1. Install cc-oci-runtime, please follow instructions in 
+1. Install the Clear Containers runtime, cc-oci-runtime:
    
 a. 
 ```
