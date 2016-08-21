@@ -1,7 +1,7 @@
 * Install the Clear Containers runtime:
 ```
-$ dnf config-manager --add-repo http://download.opensuse.org/repositories/home:amshinde/Fedora_24/home:amshinde.repo
-$ dnf install cc-oci-runtime linux-container
+$ sudo -E dnf config-manager --add-repo http://download.opensuse.org/repositories/home:amshinde/Fedora_24/home:amshinde.repo
+$ sudo dnf install cc-oci-runtime linux-container
 ```
 
 * Install docker 1.12
@@ -13,8 +13,8 @@ $ sudo dnf install docker-engine
 * Configure docker to be able to run Clear Containers by default
 
 ```
-$ mkdir -p /etc/systemd/system/docker.service.d/
-$ vi /etc/systemd/system/docker.service.d/clr-containers.conf
+$ sudo mkdir -p /etc/systemd/system/docker.service.d/
+$ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
 
 [Service]
 ExecStart=
