@@ -1,29 +1,21 @@
-1 Install the Clear Containers runtime, cc-oci-runtime:
+* Install the Clear Containers runtime:
 ```
 $ dnf config-manager --add-repo http://download.opensuse.org/repositories/home:amshinde/Fedora_24/home:amshinde.repo
 $ dnf install cc-oci-runtime linux-container
 ```
 
-2 Install docker 1.12
+* Install docker 1.12
 ```
 $ sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testing/fedora/24
 $ sudo dnf install docker-engine
 ```
 
-3 Configure docker to be able to run Clear Containers
+* Configure docker to be able to run Clear Containers by default
 
-   a.
 ```
-$ sudo mkdir -p /etc/systemd/system/docker.service.d/
-```
+$ mkdir -p /etc/systemd/system/docker.service.d/
+$ vi /etc/systemd/system/docker.service.d/clr-containers.conf
 
-   b. 
-```
-$ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
-```
-
-   c. Add the following lines: 
-```
 [Service]
 ExecStart=
 ExecStart=/usr/bin/dockerd -D --add-runtime cor=/usr/bin/cc-oci-runtime --default-runtime=cor
@@ -33,17 +25,13 @@ Environment=https_proxy=http://proxy-chain.intel.com:911
 Environment=socks_proxy=http://proxy-chain.intel.com:1080
 ```
 
-   d. 
+* Restart the docker systemd service
 ```
 $ sudo systemctl daemon-reload
-```
-
-   e. 
-```
 $ sudo systemctl restart docker
 ```
 
-4 Run a container:  
+* You are now ready to run Clear Containers. For example:  
 ```
 $ sudo docker run -ti fedora bash
 ```
