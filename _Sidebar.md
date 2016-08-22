@@ -1,6 +1,6 @@
 **Usage**
 * [[Installation]]
-** [[Installing-Clear-Containers-on-Clear-Linux]]
+  * [[Installing-Clear-Containers-on-Clear-Linux]]
 
 **Development**
 * [[Release Process]]
