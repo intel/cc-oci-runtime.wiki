@@ -10,7 +10,7 @@ $ sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testi
 $ sudo dnf install docker-engine
 ```
 
-* Configure docker to be able to run Clear Containers by default
+* Optionally, configure docker to be able to run Clear Containers by default
 
 ```
 $ sudo mkdir -p /etc/systemd/system/docker.service.d/
