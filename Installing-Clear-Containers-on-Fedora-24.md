@@ -19,10 +19,6 @@ $ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
 [Service]
 ExecStart=
 ExecStart=/usr/bin/dockerd -D --add-runtime cor=/usr/bin/cc-oci-runtime --default-runtime=cor
-Environment=http_proxy=http://proxy-chain.intel.com:911
-Environment=ftp_proxy=http://proxy-chain.intel.com:911
-Environment=https_proxy=http://proxy-chain.intel.com:911
-Environment=socks_proxy=http://proxy-chain.intel.com:1080
 ```
 
 * Restart the docker systemd service
