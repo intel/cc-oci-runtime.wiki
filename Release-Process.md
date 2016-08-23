@@ -18,11 +18,15 @@ If you review a PR and decide it should be approved, add **one** of the followin
 - `Approve`
 - `Approved`
 
-### Correct: this will be considered as an approval:
+### Correct: this will be considered as an approval
 
     lgtm.
 
-### Incorrect: this will **NOT** count as an approval:
+### Correct: this will be considered as an approval because the line still starts with "lgtm"
+
+    lgtm. I love the way you implemented the foo() function! :-)
+
+### Incorrect: this will **NOT** count as an approval
 
     This line contains the same lgtm string. But, because the "lgtm" doesn't start at the beginning of a line,
     it will not count as an approval.
