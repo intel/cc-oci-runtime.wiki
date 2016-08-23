@@ -1,6 +1,6 @@
 Primary review and merge responsibilities for this project/repo rotate on a weekly basis through the core team. This does not mean that others cannot perform actions, but before doing anything drastic it is going to be best to contact the active GateKeepers to discuss.
 
-The GateKeeper choices are paired to try and maintainer a good spread across geos and hence timezones.
+The GateKeeper choices are paired to try and maintain a good spread across geographical areas and hence timezones.
 
 | When | Who |
 |------|-----|
