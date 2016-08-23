@@ -4,11 +4,11 @@ The GateKeeper choices are paired to try and maintain a good spread across geogr
 
 | When | Who |
 |------|-----|
-| Aug15 | Graham (gwhaley) + Geronimo (gorozco1) |
-| Aug22 | Samuel (sameo) + Archana (amshinde) |
-| Aug29 | James (jodh-intel) + Julio (devimc) |
-| Sep5  | Damien (dlespiau) + Jose (jcvenegas) |
-| Sep12 | Graham (gwhaley) + Geronimo (gorozco1) |
-| Sep19 | Samuel (sameo) + Archana (amshinde) |
-| Sep26 | James (jodh-intel) + Julio (devimc) |
-| Oct3  | Damien (dlespiau) + Jose (jcvenegas) |
+| Aug15 | Graham ([gwhaley](https://github.com/gwhaley)) + Geronimo ([gorozco1](https://github.com/gorozco1)) |
+| Aug22 | Samuel ([sameo](https://github.com/sameo)) + Archana ([amshinde](https://github.com/amshinde)) |
+| Aug29 | James ([jodh-intel](https://github.com/jodh-intel)) + Julio ([devimc](https://github.com/devimc)) |
+| Sep5  | Damien ([dlespiau](https://github.com/dlespiau)) + Jose ([jcvenegas](https://github.com/jcvenegas)) |
+| Sep12 | Graham ([gwhaley](https://github.com/gwhaley)) + Geronimo ([gorozco1](https://github.com/gorozco1)) |
+| Sep19 | Samuel ([sameo](https://github.com/sameo)) + Archana ([amshinde](https://github.com/amshinde)) |
+| Sep26 | James ([jodh-intel](https://github.com/jodh-intel)) + Julio ([devimc](https://github.com/devimc)) |
+| Oct3  | Damien ([dlespiau](https://github.com/dlespiau)) + Jose ([jcvenegas](https://github.com/jcvenegas)) |
