@@ -14,9 +14,11 @@ If you review a PR and decide it should be approved, add **one** of the followin
 
 - `lgtm`
 - `LGTM`
-- `+1`
+- `:+1:`
 - `Approve`
 - `Approved`
+
+**NOTE**: for some reason, we cannot get pullapprove to accept a simple `+1`. Comments on a postcard please... :-)
 
 ### Correct: this will be considered as an approval
 
