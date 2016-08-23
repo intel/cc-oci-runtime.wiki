@@ -1,3 +1,4 @@
+---
 # PR reviews
 
 The `master` branch is integrated with [Pull Approve](https://pullapprove.com/). This provides a neat way to encapsulate our review process in an automated fashion:
@@ -27,6 +28,7 @@ If you review a PR and decide it should be approved, add **one** of the followin
     This line contains the same lgtm string. But, because the "lgtm" doesn't start at the beginning of a line,
     it will not count as an approval.
 
+---
 # Continuous Integration (CI)
 
 [Travis](travis-ci.org/01org/cc-oci-runtime) is employed for our CI process. Every commit to the `master` branch is tested by Travis to ensure the code builds and all unit and functional tests in the `tests/` directory in the git repository pass successfully.
