@@ -1,4 +1,3 @@
----
 # PR reviews
 
 The `master` branch is integrated with [Pull Approve](https://pullapprove.com/). This provides a neat way to encapsulate our review process in an automated fashion:
