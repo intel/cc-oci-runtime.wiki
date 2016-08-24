@@ -1,0 +1,58 @@
+* Install pixman
+```
+$ sudo apt-get install libpixman-1-0
+```
+
+This will be required by the `qemu-lite` packaged installed automatically when you install `cc-oci-runtime`.
+
+* Install the Clear Containers runtime:
+```
+$ sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/amshinde/xUbuntu_16.04/ /' >> /etc/apt/sources.list.d/cc-oci-runtime.list"
+sudo apt-get update
+sudo apt-get install cc-oci-runtime
+```
+
+* Install docker 1.12
+```
+$ sudo apt-get update
+$ sudo apt-get install apt-transport-https ca-certificates
+$ sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+$ echo "deb https://apt.dockerproject.org/repo ubuntu-precise main" >> /etc/apt/sources.list.d/docker.list
+$ sudo apt-get update
+$ sudo apt-get purge lxc-docker
+$ apt-cache policy docker-engine
+$ sudo apt-get install linux-image-extra-$(uname -r) linux-image-extra-virtual
+$ sudo apt-get install linux-image-generic-lts-trusty
+$ sudo reboot
+$ sudo apt-get install docker-engine
+```
+
+Reference: https://docs.docker.com/engine/installation/linux/ubuntulinux/ 
+
+* Configure docker to use Clear Containers by default
+
+```
+$ sudo mkdir -p /etc/systemd/system/docker.service.d/
+$ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
+
+[Service]
+ExecStart=
+ExecStart=/usr/bin/dockerd -D --add-runtime cor=/usr/bin/cc-oci-runtime --default-runtime=cor
+```
+
+* Restart the docker systemd service
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl restart docker
+```
+
+* You are now ready to run Clear Containers. For example:  
+```
+$ sudo docker run -ti fedora bash
+```
+
+* Note that you can override the default runtime docker will use. For example, to run docker with the default runtime:
+
+```
+$ sudo docker run --runtime runc -ti fedora bash
+```
