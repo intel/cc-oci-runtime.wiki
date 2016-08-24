@@ -29,6 +29,17 @@ $ sudo apt-get install docker-engine
 
 Reference: https://docs.docker.com/engine/installation/linux/ubuntulinux/ 
 
+* Modify the runtime configuration
+
+There is currently a minor packaging issue for the Ubuntu OBS packages meaning the following commands need to be run manually. Once this issue is resolved, we'll remove this section...
+
+```
+cd /usr/share/clear-containers/
+sudo rm clear-containers.img
+sudo ln -s clear-*-containers.img clear-containers.img
+sudo sed -ie 's!"image":.*$!"image": "/usr/share/clear-containers/clear-containers.img",!g' /usr/share/defaults/cc-oci-runtime/vm.json
+```
+
 * Configure docker to use Clear Containers by default
 
 ```
