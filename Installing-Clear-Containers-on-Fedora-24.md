@@ -11,7 +11,7 @@ $ sudo rpm --import https://yum.dockerproject.org/gpg
 $ sudo dnf install docker-engine
 ```
 
-* Optionally, configure docker to be able to run Clear Containers by default
+* Configure docker to use Clear Containers by default
 
 ```
 $ sudo mkdir -p /etc/systemd/system/docker.service.d/
@@ -21,6 +21,20 @@ $ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
 ExecStart=
 ExecStart=/usr/bin/dockerd -D --add-runtime cor=/usr/bin/cc-oci-runtime --default-runtime=cor
 ```
+
+* Increase limits
+
+If you are running a recent enough kernel (4.3+), you should consider increaseing the `TasksMax=` systemd setting. Without this, the number of Clear Containers you are able to run will be limited:
+
+```
+$ cd /etc/systemd/system/docker.service.d/
+$ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
+
+[Service]
+# Allow maximum number of containers to run.
+TasksMax=infinity
+```
+
 
 * Restart the docker systemd service
 ```
