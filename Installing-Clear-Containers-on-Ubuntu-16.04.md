@@ -8,6 +8,13 @@ This will be required by the `qemu-lite` packaged installed automatically when y
 * Install the Clear Containers runtime:
 ```
 $ sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/amshinde/xUbuntu_16.04/ /' >> /etc/apt/sources.list.d/cc-oci-runtime.list"
+
+# Install OBS key - note that this is not secure (https is not available)
+cd /tmp
+wget http://download.opensuse.org/repositories/home:/amshinde/xUbuntu_16.04/Release.key
+sudo apt-key add Release.key
+rm Release.key
+
 sudo apt-get update
 sudo apt-get install cc-oci-runtime
 ```
