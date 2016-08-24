@@ -1,5 +1,6 @@
 * Install pixman
 ```
+$ sudo apt-update
 $ sudo apt-get install libpixman-1-0
 ```
 
@@ -10,13 +11,13 @@ This will be required by the `qemu-lite` packaged installed automatically when y
 $ sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/amshinde/xUbuntu_16.04/ /' >> /etc/apt/sources.list.d/cc-oci-runtime.list"
 
 # Install OBS key - note that this is not secure (https is not available)
-cd /tmp
-wget http://download.opensuse.org/repositories/home:/amshinde/xUbuntu_16.04/Release.key
-sudo apt-key add Release.key
-rm Release.key
+$ cd /tmp
+$ wget http://download.opensuse.org/repositories/home:/amshinde/xUbuntu_16.04/Release.key
+$ sudo apt-key add Release.key
+$ rm Release.key
 
-sudo apt-get update
-sudo apt-get install cc-oci-runtime
+$ sudo apt-get update
+$ sudo apt-get install cc-oci-runtime
 ```
 
 * Install docker 1.12
@@ -24,7 +25,7 @@ sudo apt-get install cc-oci-runtime
 $ sudo apt-get update
 $ sudo apt-get install apt-transport-https ca-certificates
 $ sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
-$ echo "deb https://apt.dockerproject.org/repo ubuntu-precise main" >> /etc/apt/sources.list.d/docker.list
+$ sudo sh -c "echo 'deb https://apt.dockerproject.org/repo ubuntu-precise main' >> /etc/apt/sources.list.d/docker.list"
 $ sudo apt-get update
 $ sudo apt-get purge lxc-docker
 $ apt-cache policy docker-engine
@@ -41,10 +42,10 @@ Reference: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 There is currently a minor packaging issue for the Ubuntu OBS packages meaning the following commands need to be run manually. Once this issue is resolved, we'll remove this section...
 
 ```
-cd /usr/share/clear-containers/
-sudo rm clear-containers.img
-sudo ln -s clear-*-containers.img clear-containers.img
-sudo sed -ie 's!"image":.*$!"image": "/usr/share/clear-containers/clear-containers.img",!g' /usr/share/defaults/cc-oci-runtime/vm.json
+$ cd /usr/share/clear-containers/
+$ sudo rm clear-containers.img
+$ sudo ln -s clear-*-containers.img clear-containers.img
+$ sudo sed -ie 's!"image":.*$!"image": "/usr/share/clear-containers/clear-containers.img",!g' /usr/share/defaults/cc-oci-runtime/vm.json
 ```
 
 * Configure docker to use Clear Containers by default
