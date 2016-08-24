@@ -7,6 +7,7 @@ $ sudo dnf install cc-oci-runtime linux-container
 * Install docker 1.12
 ```
 $ sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testing/fedora/24
+$ sudo rpm --import https://yum.dockerproject.org/gpg 
 $ sudo dnf install docker-engine
 ```
 
