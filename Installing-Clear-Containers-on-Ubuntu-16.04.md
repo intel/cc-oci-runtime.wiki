@@ -29,8 +29,13 @@ $ sudo sh -c "echo 'deb https://apt.dockerproject.org/repo ubuntu-precise main' 
 $ sudo apt-get update
 $ sudo apt-get purge lxc-docker
 $ apt-cache policy docker-engine
+
+# For aufs support
 $ sudo apt-get install linux-image-extra-$(uname -r) linux-image-extra-virtual
+
+# only required if you are running an older Ubuntu LTS release
 $ sudo apt-get install linux-image-generic-lts-trusty
+
 $ sudo reboot
 $ sudo apt-get install docker-engine
 ```
