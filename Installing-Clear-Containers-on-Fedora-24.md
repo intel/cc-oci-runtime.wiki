@@ -35,7 +35,6 @@ $ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
 TasksMax=infinity
 ```
 
-
 * Restart the docker systemd service
 ```
 $ sudo systemctl daemon-reload
@@ -45,4 +44,10 @@ $ sudo systemctl restart docker
 * You are now ready to run Clear Containers. For example:  
 ```
 $ sudo docker run -ti fedora bash
+```
+
+* Note that you can override the default runtime docker will use by specifying `--runtime $runtime` (`$runtime` can be either `cor` or `runc` (dockers default)). For example, to specify explicitly that you wish to use the Clear Containers runtime:
+
+```
+$ sudo docker run --runtime cor -ti fedora bash
 ```
