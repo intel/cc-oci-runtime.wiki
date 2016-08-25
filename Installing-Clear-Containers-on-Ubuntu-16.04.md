@@ -88,8 +88,8 @@ $ sudo systemctl restart docker
 $ sudo docker run -ti fedora bash
 ```
 
-* Note that you can override the default runtime docker will use. For example, to run docker with the default runtime:
+* Note that you can override the default runtime docker will use by specifying `--runtime $runtime` (`$runtime` can be either `cor` or `runc` (dockers default)). For example, to specify explicitly that you wish to use the Clear Containers runtime:
 
 ```
-$ sudo docker run --runtime runc -ti fedora bash
+$ sudo docker run --runtime cor -ti fedora bash
 ```
