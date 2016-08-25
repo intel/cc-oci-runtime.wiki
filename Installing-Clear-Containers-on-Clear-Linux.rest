@@ -106,6 +106,18 @@ Docker_ on `Clear Linux`_  provides 2 service files to start the daemon, and onl
 If you are running `Clear Linux`_ on baremetal or on a VM with `Nested Virtualization`_ activated the service ``docker-cor`` will be launched and default runtime will be ``cc-oci-runtime``.
 If you are running `Clear Linux`_ on a VM without `Nested Virtualization`_ the service ``docker`` will be launched and default runtime will be ``runc``.
 
+Increase limits
+...............
+
+Before starting docker, you may wish to increase its limits, to maximise the number of concurrent Clear Containers that can be run::
+
+  $ cd /etc/systemd/system/docker.service.d/
+  $ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
+
+  [Service]
+  # Allow maximum number of containers to run.
+  TasksMax=infinity
+
 After you install bundle ``containers-basic`` you'll need to start docker(s) services (don't worry only one of these will start and will do the checks for you) 
 
   ::
