@@ -14,7 +14,7 @@ If you review a PR and decide it should be approved, add **one** of the followin
 
 - `lgtm`
 - `LGTM`
-- `:+1:`
+- `+1`
 - `Approve`
 - `Approved`
 
