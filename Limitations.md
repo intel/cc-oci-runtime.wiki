@@ -6,7 +6,7 @@ The page documents those gaps, all of which are being worked on.
 
 Basic Networking within the Clear Container is available:
 
-## Run a Clear Container using the default docker bridge network::
+## Run a Clear Container using the default docker bridge network:
 
 ```
   $ sudo docker run -it --net=bridge $image
