@@ -1,5 +1,6 @@
 .. contents::
 .. sectnum::
+-----
 
 Install pixman
 --------------
