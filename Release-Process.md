@@ -34,7 +34,7 @@ If you review a PR and decide it should be approved, add **one** of the followin
 ---
 # Continuous Integration (CI)
 
-[Travis](travis-ci.org/01org/cc-oci-runtime) is employed for our CI process. Every commit to the `master` branch is tested by Travis to ensure the code builds and all unit and functional tests in the `tests/` directory in the git repository pass successfully.
+[Travis](https://travis-ci.org/01org/cc-oci-runtime) is employed for our CI process. Every commit to the `master` branch is tested by Travis to ensure the code builds and all unit and functional tests in the `tests/` directory in the git repository pass successfully.
 
 Further, all branches that have associated PRs (Pull Requests) associated with them are expected to build cleanly in Travis before the PR will be merged.
 
