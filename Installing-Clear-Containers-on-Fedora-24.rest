@@ -30,10 +30,7 @@ Configure docker to use Clear Containers by default
   ExecStart=/usr/bin/dockerd -D --add-runtime cor=/usr/bin/cc-oci-runtime --default-runtime=cor
 
 Increase limits (optional)
-----------------
-
-Increase limits (optional)
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+--------------------------
 
 If you are running a recent enough kernel (4.3+), you should consider increasing the ``TasksMax=`` systemd setting. Without this, the number of Clear Containers you are able to run will be limited.
 
