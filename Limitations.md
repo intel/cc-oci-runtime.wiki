@@ -1,3 +1,6 @@
+.. contents::
+.. sectnum::
+
 This is still early code and the OCI standard has not yet reached version `1.0.0`, hence there are a few feature gaps.
 
 The page documents those gaps, all of which are being worked on.
