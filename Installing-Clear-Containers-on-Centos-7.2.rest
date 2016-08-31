@@ -12,7 +12,7 @@ Hence, this guide explains how to install updated packages and install them in `
 Install updated ``glib`` and ``json-glib``
 ------------------------------------------
 
-Note: these packages need to build with the default Centos compiler since they don't build by default with gcc 6.
+Note: these packages need to built with the default Centos compiler since they don't build by default with ``gcc`` 6.
 
 ::
 
