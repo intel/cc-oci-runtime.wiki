@@ -9,6 +9,11 @@ Installing Clear Containers on Centos is slightly more difficult than on other d
 
 Hence, this guide explains how to install updated packages and install them in ``/usr/local``, to avoid conflicting with the base packages.
 
+Warning
+-------
+
+Note carefully the comment in the section `Install container kernel and rootfs`_. You **MUST** update the packages listed regularly to ensure your Clear Containers benefit from performance improvements, new features and most importantly CVE security fixes.
+
 Install updated ``glib`` and ``json-glib``
 ------------------------------------------
 
@@ -80,12 +85,14 @@ Install the Clear Containers runtime from source
 Install container kernel and rootfs
 -----------------------------------
 
-::
+- Point your browser at the URL below and latest versions of ``linux-container`` and ``clear-containers-image`` packages:
 
-  $ for file in linux-container-4.5-50.1.x86_64.rpm clear-containers-image-10040-9.1.x86_64.rpm
-  do
-    sudo rpm -ivh "http://download.opensuse.org/repositories/home:/amshinde/CentOS_7/x86_64/${file}"
-  done
+  - http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.0/CentOS_7/x86_64/
+- Install the packages::
+
+  $ sudo rpm -ivh linux-container-*.x86_64.rpm clear-containers-image-*.x86_64.rpm
+
+**WARNING**: You should repeat this step regularly to ensure your Clear Containers are running with the latest versions of these packages.
 
 Install docker 1.12
 -------------------
