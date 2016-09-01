@@ -2,7 +2,7 @@
 
 The `master` branch is integrated with [Pull Approve](https://pullapprove.com/). This provides a neat way to encapsulate our review process in an automated fashion:
 
-- All tests much pass before a PR is approved.
+- All tests must pass before a PR is approved.
 - All commits must have a "`Signed-off-by`" entry.
 - Two Team members are required to review and approve every PR.
 
