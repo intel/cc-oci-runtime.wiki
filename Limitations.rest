@@ -31,11 +31,17 @@ Run a Clear Container with networking disabled (only localhost is available)
 
     $ sudo docker run -it --net=none $image
 
-See:
+Not supported
+~~~~~~~~~~~~~
 
-- https://github.com/01org/cc-oci-runtime/issues/38
-- https://github.com/01org/cc-oci-runtime/issues/81
-- https://github.com/01org/cc-oci-runtime/issues/82
+``--net=host``
+    Doesn't make immediate sense when using a VM. It may be possible to "fake it" well enough for some use cases in the future (`#81 <https://github.com/01org/cc-oci-runtime/issues/81>`_). 
+
+``--net=containers``
+    We don't support "joining" an already existing VM at the moment (`#82 <https://github.com/01org/cc-oci-runtime/issues/82>`_)
+
+.. _#82: 
+
 
 ``exec``
 --------
