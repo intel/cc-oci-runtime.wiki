@@ -78,4 +78,4 @@ Miscellaneous
 
 A complete list of functionality gaps can be found by running the report below:
 
-- https://github.com/01org/cc-oci-runtime/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3AOCI
+- https://github.com/01org/cc-oci-runtime/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Adomain%3AOCI
