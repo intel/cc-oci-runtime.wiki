@@ -148,7 +148,6 @@ Before we dive into using `Clear Containers`_ it is prudent to do a final sanity
     Digest: sha256:a59906e33509d14c036c8678d687bd4eec81ed7c4b8ce907b888c607f6a1e0e6
     Status: Downloaded newer image for busybox:latest
     $ docker run -it busybox sh
-    [    0.063356] systemd[1]: Failed to initialise default hostname
     / # uname -a
      Linux f0098e68456f 4.5.0-49.container #1 SMP Mon Aug 8 20:46:42 UTC 2016 x86_64 GNU/Linux
     / # exit
