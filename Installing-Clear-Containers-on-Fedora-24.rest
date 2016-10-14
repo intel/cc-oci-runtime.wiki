@@ -17,7 +17,7 @@ Install docker 1.12
 
   $ sudo -E dnf config-manager --add-repo https://yum.dockerproject.org/repo/testing/fedora/24
   $ sudo rpm --import https://yum.dockerproject.org/gpg 
-  $ sudo dnf install docker-engine
+  $ sudo dnf install docker-engine-1.12.2-0.2.rc2.fc24.x86_64
 
 Configure docker to use Clear Containers by default
 ---------------------------------------------------
