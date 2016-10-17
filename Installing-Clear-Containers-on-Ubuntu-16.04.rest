@@ -121,6 +121,22 @@ You are now ready to run Clear Containers. For example::
 
   $ sudo docker run -ti ubuntu bash
 
+Known Issues
+------------
+
+Currently ``cc-oci-runtime`` only works with ``oci 1.0.0-rc1``. This is why we specify to install ``docker-engine=1.12.1-0~xenial``. While we update ``cc-oci-runtime`` to work with ``1.0.0-rc2`` and new updates we recommend to mark `docker-engine` to not being updated on the next upgrade.
+
+  sudo apt-mark hold docker-engine
+
+Latter when we fix this issue you can remove the hold hold with:
+
+  sudo apt-mark unhold docker-engine
+
+References:
+
+  * https://github.com/01org/cc-oci-runtime/issues/328
+  * https://github.com/01org/cc-oci-runtime/issues/275
+
 Notes
 -----
 
