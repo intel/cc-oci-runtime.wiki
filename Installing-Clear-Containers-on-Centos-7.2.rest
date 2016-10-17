@@ -60,7 +60,7 @@ Install ``qemu-lite``
 
   $ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
   $ export PATH=/usr/local/gcc-6.2.0/bin:$PATH
-  $ sudo yum install libcap-ng-devel
+  $ sudo yum install libcap-ng-devel pixman-devel libattr-devel libcap-devel
   $ curl -L -O https://github.com/01org/qemu-lite/archive/3f889234fcd31ac4119aae57559b1286e09e1568.tar.gz
   $ tar xvf 3f889234fcd31ac4119aae57559b1286e09e1568.tar.gz
   $ pushd qemu-lite-3f889234fcd31ac4119aae57559b1286e09e1568
