@@ -27,7 +27,8 @@ Note: these packages need to built with the default Centos compiler since they d
   $ ./configure --prefix=/usr/local --disable-silent-rules && make -j5 && sudo make install
   $ popd
 
-  $ curl -L -O "https://download.gnome.org/sources/json-glib/json-glib-1.2.2.tar.xz"
+  $ curl -L -O "https://download.gnome.org/sources/json-glib/1.2/json-glib-1.2.2.tar.xz" 
+  $ tar -xvf json-glib-1.2.2.tar.xz
   $ pushd json-glib-1.2.2
   $ ./configure --prefix=/usr/local --disable-silent-rules && make -j5 && sudo make install
   $ popd
