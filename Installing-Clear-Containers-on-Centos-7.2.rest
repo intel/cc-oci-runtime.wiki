@@ -108,7 +108,7 @@ Install docker 1.12
   gpgcheck=1
   gpgkey=https://yum.dockerproject.org/gpg
   EOF
-  $ sudo yum install docker-engine
+  $ sudo yum install docker-engine-1.12.1-1.el7.centos.x86_64 docker-engine-selinux-1.12.1-1.el7.centos.noarch
 
 See:
 
