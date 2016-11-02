@@ -7,10 +7,10 @@ The GateKeeper choices are paired to try and maintain a good spread across geogr
 | Oct10 | Graham ([gwhaley](https://github.com/gwhaley)) + Geronimo ([gorozco1](https://github.com/gorozco1)) |
 | Oct17 | Samuel ([sameo](https://github.com/sameo)) + Archana ([amshinde](https://github.com/amshinde)) |
 | Oct24 | James ([jodh-intel](https://github.com/jodh-intel)) + Julio ([devimc](https://github.com/devimc)) |
-| Oct31  | Damien ([dlespiau](https://github.com/dlespiau)) + Jose ([jcvenegas](https://github.com/jcvenegas)) |
+| Oct31  | Damien ([dlespiau](https://github.com/dlespiau)) + Carlos ([jcvenegas](https://github.com/jcvenegas)) |
 | Nov7 | Graham ([gwhaley](https://github.com/gwhaley)) + Geronimo ([gorozco1](https://github.com/gorozco1)) |
 | Nov14 | Samuel ([sameo](https://github.com/sameo)) + Archana ([amshinde](https://github.com/amshinde)) |
 | Nov21 | James ([jodh-intel](https://github.com/jodh-intel)) + Julio ([devimc](https://github.com/devimc)) |
-| Nov28  | Damien ([dlespiau](https://github.com/dlespiau)) + Jose ([jcvenegas](https://github.com/jcvenegas)) |
+| Nov28  | Damien ([dlespiau](https://github.com/dlespiau)) + Carlos ([jcvenegas](https://github.com/jcvenegas)) |
 
 
