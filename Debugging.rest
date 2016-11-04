@@ -1,0 +1,31 @@
+Runtime
+=======
+
+To enable full debug for ``cc-oci-runtime`` when running under ``docker``, follow the instructions below. Note that enabling debug is slightly awkward in this scenario due to the fact that docker does not currently provide a way to pass extra command-line options to the runtime.
+
+::
+
+  # Adjust directory as required
+  $ logdir=/tmp/cc-oci-runtime
+  $ sudo mkdir -p "$logdir"
+
+  # Create the configuration directory
+  $ sudo mkdir -p /etc/cc-oci-runtime/
+
+  # Create the config file containing the extra command-line arguments to be
+  # passed to the real runtime.
+  $ cat << EOT | sudo tee -a /etc/cc-oci-runtime/cc-oci-runtime.sh.cfg
+  --debug
+  --global-log
+  $logdir/cc-oci-runtime.log
+  --hypervisor-log-dir
+  $logdir
+  EOT
+
+  # Tell docker to run the helper script as the runtime.
+  # This script will launch the real runtime with the correct arguments.
+  $ sudo sed -i -e 's!/usr/bin/cc-oci-runtime!/usr/bin/cc-oci-runtime.sh!g' /lib/systemd/system/docker-cor.service
+
+  # Apply
+  $ sudo systemctl daemon-reload
+  $ sudo systemctl restart docker-cor
