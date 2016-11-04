@@ -35,3 +35,13 @@ Note that enabling debug is slightly awkward in this scenario due to the fact th
 Full instructions on how to use the helper script are at the top of the script itself::
 
   $ more /usr/bin/cc-oci-runtime.sh
+
+With debug enabled, if you run, say::
+
+  $ docker run -ti busybox
+
+... you should find the following files in ``/tmp/cc-oci-runtime/``:
+
+- ``cc-oci-runtime.log``
+- ``${container}-hypervisor.stdout``
+- ``${container}-hypervisor.stderr``
