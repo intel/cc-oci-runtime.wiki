@@ -45,3 +45,5 @@ With debug enabled, if you run, say::
 - ``cc-oci-runtime.log``
 - ``${container}-hypervisor.stdout``
 - ``${container}-hypervisor.stderr``
+
+Note that the global log file is always appended to, so if you run ``docker run`` twice, you'll end up with output for both containers in the same file.
