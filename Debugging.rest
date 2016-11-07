@@ -5,11 +5,19 @@ To enable full debug for ``cc-oci-runtime`` when running under ``docker``, follo
 
 Note that enabling debug is slightly awkward in this scenario due to the fact that docker does not currently provide a way to pass extra command-line options to the runtime. To get around this restriction, the runtime provides a helper script called ``cc-oci-runtime.sh`` which reads extra arguments to pass to the runtime from ``/etc/cc-oci-runtime/cc-oci-runtime.sh.cfg`` on a normal system. 
 
+Specify an output directory
+---------------------------
+
 ::
 
   # Adjust directory as required
   $ logdir=/tmp/cc-oci-runtime
   $ sudo mkdir -p "$logdir"
+
+Add debug options to configuration file
+---------------------------------------
+
+::
 
   # Create the configuration directory
   $ sudo mkdir -p /etc/cc-oci-runtime/
@@ -24,17 +32,38 @@ Note that enabling debug is slightly awkward in this scenario due to the fact th
   $logdir
   EOT
 
+Update docker service file to use helper script
+-----------------------------------------------
+
+Clear Linux
+===========
+
+::
+
   # Tell docker to run the helper script as the runtime.
   # This script will launch the real runtime with the correct arguments.
   $ sudo sed -i -e 's!/usr/bin/cc-oci-runtime!/usr/bin/cc-oci-runtime.sh!g' /lib/systemd/system/docker-cor.service
 
-  # Apply
+
+Other distributions
+===================
+
+::
+
+  # Tell docker to run the helper script as the runtime.
+  # This script will launch the real runtime with the correct arguments.
+  $ sudo sed -i -e 's!/usr/bin/cc-oci-runtime!/usr/bin/cc-oci-runtime.sh!g' /etc/systemd/system/docker.service.d/clr-containers.conf
+
+Apply changes
+-------------
+
+::
+
   $ sudo systemctl daemon-reload
   $ sudo systemctl restart docker-cor
 
-Full instructions on how to use the helper script are at the top of the script itself::
-
-  $ more /usr/bin/cc-oci-runtime.sh
+Generate debug output 
+=====================
 
 With debug enabled, if you run, say::
 
@@ -47,3 +76,10 @@ With debug enabled, if you run, say::
 - ``${container}-hypervisor.stderr``
 
 Note that the global log file is always appended to, so if you run ``docker run`` twice, you'll end up with output for both containers in the same file.
+
+Further information
+===================
+
+Full instructions on how to use the helper script are at the top of the script itself::
+
+  $ more /usr/bin/cc-oci-runtime.sh
