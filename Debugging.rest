@@ -45,7 +45,7 @@ Clear Linux
 
   # Tell docker to run the helper script as the runtime.
   # This script will launch the real runtime with the correct arguments.
-  $ sudo sed -i -e 's!/usr/bin/cc-oci-runtime!/usr/bin/cc-oci-runtime.sh!g' /lib/systemd/system/docker-cor.service
+  $ sudo sed -i -e 's!cor=cc-oci-runtime!cor=cc-oci-runtime.sh!g' /lib/systemd/system/docker-cor.service
 
 
 Other distributions
@@ -55,7 +55,7 @@ Other distributions
 
   # Tell docker to run the helper script as the runtime.
   # This script will launch the real runtime with the correct arguments.
-  $ sudo sed -i -e 's!/usr/bin/cc-oci-runtime!/usr/bin/cc-oci-runtime.sh!g' /etc/systemd/system/docker.service.d/clr-containers.conf
+  $ sudo sed -i -e 's!cor=cc-oci-runtime!cor=cc-oci-runtime.sh!g' /etc/systemd/system/docker.service.d/clr-containers.conf
 
 Apply changes
 -------------
