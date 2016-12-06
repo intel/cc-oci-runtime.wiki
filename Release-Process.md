@@ -6,6 +6,9 @@ The `master` branch is integrated with [Pull Approve](https://pullapprove.com/).
 - Two Team members are required to code review and approve every PR.
 - All QA tests must pass before a PR is approved.
 - A QA sign-off is required signifying that the QA tests passed.
+- All questions have been answered
+
+  (if not possible, raise a new issue referencing the PR to avoid the question / potential problem being lost).
 
 The file which controls this process is [`.pullapprove.yml`](https://github.com/01org/cc-oci-runtime/blob/master/.pullapprove.yml).
 
