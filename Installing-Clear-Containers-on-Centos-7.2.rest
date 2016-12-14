@@ -21,6 +21,7 @@ Note: these packages need to built with the default Centos compiler since they d
 
 ::
 
+  $ sudo yum -y install zlib-devel
   $ curl -L -O "https://download.gnome.org/sources/glib/2.46/glib-2.46.2.tar.xz"
   $ tar -xvf glib-2.46.2.tar.xz
   $ pushd glib-2.46.2
