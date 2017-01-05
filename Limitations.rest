@@ -43,14 +43,7 @@ Not supported
 .. _#82: 
 
 
-``exec``
---------
 
-The ``exec`` command implemented by `runc <https://github.com/opencontainers/runc>`_ that allows a new process to run inside a container is not fully implemented.
-
-Note that ``exec`` is not (no longer) part of the OCI standard.
-
-- See https://github.com/01org/cc-oci-runtime/issues/18
 
 Running a workload as a non-``root`` user/group
 -----------------------------------------------
