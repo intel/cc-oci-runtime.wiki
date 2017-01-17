@@ -21,6 +21,8 @@ Due to Clear Containers lacking support for host networking, we can only run Kub
 
 On a networking enabled Kubernetes cluster, [kube-proxy](https://kubernetes.io/docs/admin/kube-proxy/) is launched as a privileged container running on the host networking namespace on each kubernetes node. It will set some local iptables rules for example, and needs access to the host networking namespace. As of 2.1.0-rc.3, Clear Containers can thus not launch kube-proxy containers and we can only run a local setup.
 
+This setup will launch kubernetes with the CRI-O socket as its main CRI endpoint.
+
 ### Requirements
 * Tested on Fedora 25
 * Clear Containers 2.1.0-rc.3 [installed](https://github.com/01org/cc-oci-runtime/wiki/Installation)
@@ -73,4 +75,25 @@ EOF'
     ]
 }
 EOF'
+```
+
+* Install kubernetes and cfssl
+```bash
+# go get -d github.com/cloudflare/cfssl/cmd/...
+# curl -L https://github.com/coreos/etcd/releases/download/v3.0.15/etcd-v3.0.15-linux-amd64.tar.gz -o /tmp/etcd-v3.0.15-linux-amd64.tar.gz
+# mkdir -p /tmp/test-etcd && tar xzvf /tmp/etcd-v3.0.15-linux-amd64.tar.gz -C /tmp/test-etcd --strip-components=1
+# cp /tmp/test-etcd/etcd /usr/bin/
+
+# go get -d k8s.io/kubernetes
+# cd $GOPATH/src/k8s.io/kubernetes
+# git reset --hard dca0b2a73d6daf89924c1aa7469bd3ea63cf1f5f
+# EXPERIMENTAL_CRI=true CONTAINER_RUNTIME=remote CONTAINER_RUNTIME_ENDPOINT=/var/run/ocid.sock ./hack/local-up-cluster.sh
+```
+
+* Start a nginx pod
+```bash
+# cluster/kubectl.sh get nodes
+# cluster/kubectl.sh run nginx --image=nginx -- nginx '-g' 'daemon off;'
+# cluster/kubectl.sh get pods
+# curl $(cluster/kubectl.sh get -o json pods $POD_NAME | jq -r '.status.podIP')
 ```
