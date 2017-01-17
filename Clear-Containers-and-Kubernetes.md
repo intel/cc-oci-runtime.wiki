@@ -34,6 +34,8 @@ This setup will launch kubernetes with the CRI-O socket as its main CRI endpoint
 # go get -d github.com/sameo/cri-o
 # cd $GOPATH/src/github.com/sameo/cri-o
 # git checkout --track origin/topic/k8s-demo
+# mkdir -p /etc/ocid/
+# cp seccomp.json /etc/ocid/
 # make install.tools
 # make
 # ./ocid --runtime=`which cc-oci-runtime` --conmon $GOPATH/src/github.com/sameo/cri-o/conmon/conmon --debug &
