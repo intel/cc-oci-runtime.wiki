@@ -78,7 +78,7 @@ EOF'
 ```
 
 * Install kubernetes and cfssl
-```bash
+```
 # go get -d github.com/cloudflare/cfssl/cmd/...
 # curl -L https://github.com/coreos/etcd/releases/download/v3.0.15/etcd-v3.0.15-linux-amd64.tar.gz -o /tmp/etcd-v3.0.15-linux-amd64.tar.gz
 # mkdir -p /tmp/test-etcd && tar xzvf /tmp/etcd-v3.0.15-linux-amd64.tar.gz -C /tmp/test-etcd --strip-components=1
