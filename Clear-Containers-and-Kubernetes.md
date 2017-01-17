@@ -87,20 +87,7 @@ EOF'
 # go get -d k8s.io/kubernetes
 # cd $GOPATH/src/k8s.io/kubernetes
 # git reset --hard dca0b2a73d6daf89924c1aa7469bd3ea63cf1f5f
-# sh -c 'cat >timeout.patch <<-EOF
-diff --git a/hack/local-up-cluster.sh b/hack/local-up-cluster.sh
-index 30aa9f6..2a811b5 100755
---- a/hack/local-up-cluster.sh
-+++ b/hack/local-up-cluster.sh
-@@ -538,6 +538,7 @@ function start_kubelet {
-         --experimental-cgroups-per-qos=${EXPERIMENTAL_CGROUPS_PER_QOS} \
-         --cgroup-driver=${CGROUP_DRIVER} \
-         --cgroup-root=${CGROUP_ROOT} \
-+	--runtime-request-timeout=5m \
-         ${auth_args} \
-         ${dns_args} \
-         ${net_plugin_dir_args} \
-EOF'
+# sed -i 's/--cgroup-root=${CGROUP_ROOT}/--cgroup-root=${CGROUP_ROOT} --runtime-request-timeout=5m/'  hack/local-up-cluster.sh
 # 
 # EXPERIMENTAL_CRI=true CONTAINER_RUNTIME=remote CONTAINER_RUNTIME_ENDPOINT=/var/run/ocid.sock ./hack/local-up-cluster.sh
 ```
