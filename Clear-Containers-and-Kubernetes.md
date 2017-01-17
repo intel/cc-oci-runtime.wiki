@@ -26,3 +26,51 @@ On a networking enabled Kubernetes cluster, [kube-proxy](https://kubernetes.io/d
 * Clear Containers 2.1.0-rc.3 [installed](https://github.com/01org/cc-oci-runtime/wiki/Installation)
 
 ### Setup
+
+* Fetch and start CRI-O:
+```bash
+# go get -d github.com/sameo/cri-o
+# cd $GOPATH/src/github.com/sameo/cri-o
+# git checkout --track origin/topic/k8s-demo
+# make install.tools
+# make
+# ./ocid --runtime=`which cc-oci-runtime` --conmon $GOPATH/src/github.com/sameo/cri-o/conmon/conmon --debug &
+```
+
+* Install the CNI plugins
+```bash
+# go get -d github.com/containernetworking/cni
+# cd $GOPATH/src/github.com/containernetworking/cni`
+# ./build
+# mkdir -p /opt/cni/bin
+# cp bin/* /opt/cni/bin/
+# mkdir -p /etc/cni/net.d
+# sh -c 'cat >/etc/cni/net.d/10-mynet.conf <<-EOF
+{
+    "cniVersion": "0.2.0",
+    "name": "mynet",
+    "type": "bridge",
+    "bridge": "cni0",
+    "isGateway": true,
+    "ipMasq": true,
+    "ipam": {
+        "type": "host-local",
+        "subnet": "10.88.0.0/16",
+        "routes": [
+            { "dst": "0.0.0.0/0" }
+        ]
+    }
+}
+EOF'
+
+# mkdir -p /etc/containers
+# sh -c 'cat >/etc/containers/policy.json <<-EOF
+{
+    "default": [
+        {
+            "type": "insecureAcceptAnything"
+        }
+    ]
+}
+EOF'
+```
