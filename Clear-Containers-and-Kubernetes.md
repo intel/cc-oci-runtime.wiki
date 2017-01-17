@@ -22,3 +22,7 @@ Due to Clear Containers lacking support for host networking, we can only run Kub
 On a networking enabled Kubernetes cluster, [kube-proxy](https://kubernetes.io/docs/admin/kube-proxy/) is launched as a privileged container running on the host networking namespace on each kubernetes node. It will set some local iptables rules for example, and needs access to the host networking namespace. As of 2.1.0-rc.3, Clear Containers can thus not launch kube-proxy containers and we can only run a local setup.
 
 ### Requirements
+* Tested on Fedora 25
+* Clear Containers 2.1.0-rc.3 [installed](https://github.com/01org/cc-oci-runtime/wiki/Installation)
+
+### Setup
