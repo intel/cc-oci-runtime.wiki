@@ -70,8 +70,22 @@ Install ``qemu-lite``
   $ make -j5 && sudo make install
   $ popd
 
+Install container kernel and rootfs
+-----------------------------------
+
+- Point your browser at the URL below and latest versions of ``linux-container`` and ``clear-containers-image`` packages:
+
+  - http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.0/CentOS_7/x86_64/
+- Install the packages::
+
+  $ sudo rpm -ivh linux-container-*.x86_64.rpm clear-containers-image-*.x86_64.rpm
+
+**WARNING**: You should repeat this step regularly to ensure your Clear Containers are running with the latest versions of these packages.
+
 Install the Clear Containers runtime from source
 ------------------------------------------------
+
+(Note: this step must happen *after* the container kernel and rootfs have been installed to ensure the generated configuration file (``/usr/local/share/defaults/cc-oci-runtime/vm.json``) contains the correct paths to the kernel and image file used).
 
 ::
 
@@ -84,18 +98,6 @@ Install the Clear Containers runtime from source
   $ ./autogen.sh --prefix=/usr/local --disable-functional-tests --with-cc-image=/usr/share/clear-containers/clear-containers.img --with-cc-kernel=/usr/share/clear-containers/vmlinux.container --with-qemu-path=/usr/local/bin/qemu-system-x86_64
   $ make -j5 && sudo make install
   $ popd
-
-Install container kernel and rootfs
------------------------------------
-
-- Point your browser at the URL below and latest versions of ``linux-container`` and ``clear-containers-image`` packages:
-
-  - http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.0/CentOS_7/x86_64/
-- Install the packages::
-
-  $ sudo rpm -ivh linux-container-*.x86_64.rpm clear-containers-image-*.x86_64.rpm
-
-**WARNING**: You should repeat this step regularly to ensure your Clear Containers are running with the latest versions of these packages.
 
 Install docker 1.12
 -------------------
