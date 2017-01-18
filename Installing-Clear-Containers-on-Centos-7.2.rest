@@ -75,7 +75,10 @@ Install container kernel and rootfs
 
 - Point your browser at the URL below and latest versions of ``linux-container`` and ``clear-containers-image`` packages:
 
-  - http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.0/CentOS_7/x86_64/
+  - http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.0/Fedora_25/x86_64/
+
+  Note that there are no Centos packages available under OBS currently due to the complications of automatically building for Centos. As such, it is necessary to use the Fedora packages.
+
 - Install the packages::
 
   $ sudo rpm -ivh linux-container-*.x86_64.rpm clear-containers-image-*.x86_64.rpm
