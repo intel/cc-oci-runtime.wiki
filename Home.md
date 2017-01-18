@@ -6,4 +6,14 @@ Whilst the [main repository page](/01org/cc-oci-runtime) contains a lot of docum
 
 The first place you probably want to go is the [Installation](/01org/cc-oci-runtime/wiki/Installation) page.
 
+## External Links ##
 
+- Clear Containers project page:
+
+  https://clearlinux.org/clear-containers
+
+- Original announcement
+
+  This is now somewhat outdated, but does provide good details on some of the features employed, such as DAX and KSM.
+
+  https://lwn.net/Articles/644675/
