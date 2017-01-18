@@ -98,7 +98,7 @@ Install the Clear Containers runtime from source
   $ curl -L -o cc-oci-runtime-f084e5c.tar.gz https://github.com/01org/cc-oci-runtime/archive/f084e5c.tar.gz
   $ tar xvf cc-oci-runtime-f084e5c.tar.gz
   $ pushd cc-oci-runtime-f084e5cec613dfe684be7d44fb03381734707319
-  $ ./autogen.sh --prefix=/usr/local --disable-functional-tests --with-cc-image=/usr/share/clear-containers/clear-containers.img --with-cc-kernel=/usr/share/clear-containers/vmlinux.container --with-qemu-path=/usr/local/bin/qemu-system-x86_64
+  $ ./autogen.sh --prefix=/usr/local --disable-tests --disable-functional-tests --with-cc-image=/usr/share/clear-containers/clear-containers.img --with-cc-kernel=/usr/share/clear-containers/vmlinux.container --with-qemu-path=/usr/local/bin/qemu-system-x86_64
   $ make -j5 && sudo make install
   $ popd
 
