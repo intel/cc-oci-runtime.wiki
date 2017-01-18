@@ -5,7 +5,7 @@
 Introduction
 ------------
 
-Installing Clear Containers on Centos is slightly more difficult than on other distributions mainly due to the fact that it does not provide current versions of ``gcc`` and ``glibc``.
+Installing Clear Containers on CentOS is slightly more difficult than on other distributions mainly due to the fact that it does not provide current versions of ``gcc`` and ``glibc``.
 
 Hence, this guide explains how to install updated packages and install them in ``/usr/local``, to avoid conflicting with the base packages.
 
@@ -17,7 +17,7 @@ Note carefully the comment in the section `Install container kernel and rootfs`_
 Install updated ``glib`` and ``json-glib``
 ------------------------------------------
 
-Note: these packages need to built with the default Centos compiler since they don't build by default with ``gcc`` 6.
+Note: these packages need to built with the default CentOS compiler since they don't build by default with ``gcc`` 6.
 
 ::
 
@@ -77,7 +77,7 @@ Install container kernel and rootfs
 
   - http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.0/Fedora_25/x86_64/
 
-  Note that there are no Centos packages available under OBS currently due to the complications of automatically building for Centos. As such, it is necessary to use the Fedora packages.
+  Note that there are no CentOS packages available under OBS currently due to the complications of automatically building for CentOS. As such, it is necessary to use the Fedora packages.
 
 - Install the packages::
 
