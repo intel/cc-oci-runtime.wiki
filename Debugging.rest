@@ -1,12 +1,19 @@
 .. contents::
 .. sectnum::
 
-Runtime
-=======
+Intro
+=====
 
 To enable full debug for ``cc-oci-runtime`` when running under ``docker``, follow the instructions below.
 
-Note that enabling debug is slightly awkward in this scenario due to the fact that docker does not currently provide a way to pass extra command-line options to the runtime. To get around this restriction, the runtime provides a helper script called ``cc-oci-runtime.sh`` which reads extra arguments to pass to the runtime from ``/etc/cc-oci-runtime/cc-oci-runtime.sh.cfg`` on a normal system. 
+Enabling debug output is slightly awkward due to the fact that docker does not currently provide a way to pass extra command-line options to the runtime.
+
+To get around this restriction, the runtime provides a helper script called ``cc-oci-runtime.sh`` which reads extra arguments to pass to the runtime from ``/etc/cc-oci-runtime/cc-oci-runtime.sh.cfg`` on a normal system. 
+
+Runtime
+=======
+
+Create runtime helper script configuration.
 
 Specify an output directory
 ---------------------------
@@ -35,11 +42,13 @@ Add debug options to configuration file
   $logdir
   EOT
 
-Update docker service file to use helper script
------------------------------------------------
+Docker
+======
+
+The docker configuration needs to be updated to make use of the helper script, rather than calling the runtime directly.
 
 Clear Linux
-===========
+-----------
 
 ::
 
@@ -48,7 +57,7 @@ Clear Linux
   $ sudo sed -i -e 's!cor=cc-oci-runtime !cor=cc-oci-runtime.sh !g' /lib/systemd/system/docker-cor.service
 
 Centos 7
-========
+--------
 
 ::
 
@@ -57,7 +66,7 @@ Centos 7
   $ sudo sed -i -e 's!cor=cc-oci-runtime !cor=cc-oci-runtime.sh !g' /lib/systemd/system/docker.service
 
 Other distributions
-===================
+-------------------
 
 ::
 
@@ -66,7 +75,7 @@ Other distributions
   $ sudo sed -i -e 's!cor=cc-oci-runtime !cor=cc-oci-runtime.sh !g' /etc/systemd/system/docker.service.d/clr-containers.conf
 
 Apply changes
--------------
+=============
 
 ::
 
