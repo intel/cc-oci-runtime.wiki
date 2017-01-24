@@ -100,6 +100,18 @@ Note that the global log file is always appended to, so if you run ``docker run`
 Further information
 ===================
 
-Full instructions on how to use the helper script are at the top of the script itself::
+Full instructions on how to use the helper script are at the top of the script itself.
+
+Centos 7
+--------
+
+::
+
+  $ more /usr/local/bin/cc-oci-runtime.sh
+
+Other distributions
+-------------------
+
+::
 
   $ more /usr/bin/cc-oci-runtime.sh
