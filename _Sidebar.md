@@ -12,6 +12,3 @@
 **Development**
 * [[Release Process]]
 * [[GateKeeper Schedule]]
-
-**Architecture**
-* [Migrating COR to the CC2.1 Architecture](https://github.com/01org/cc-oci-runtime/wiki/Migrating-COR-to-the-CC2.1-Architecture)
