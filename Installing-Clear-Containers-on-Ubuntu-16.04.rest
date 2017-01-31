@@ -24,10 +24,7 @@ Install OBS key
 
 ::
 
-  $ cd /tmp
-  $ wget http://download.opensuse.org/repositories/home:clearlinux:preview:clear-containers-2.0/xUbuntu_16.04/Release.key
-  $ sudo apt-key add Release.key
-  $ rm Release.key
+  $ curl -sL http://download.opensuse.org/repositories/home:clearlinux:preview:clear-containers-2.0/xUbuntu_16.04/Release.key | sudo apt-key add -
 
 Install main package
 ~~~~~~~~~~~~~~~~~~~~
