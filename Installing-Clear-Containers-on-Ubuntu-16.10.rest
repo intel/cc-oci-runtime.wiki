@@ -1,0 +1,93 @@
+.. contents::
+.. sectnum::
+-----
+
+Install the Clear Containers runtime
+------------------------------------
+
+::
+
+  $ sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.1/xUbuntu_16.10/ /' >> /etc/apt/sources.list.d/cc-oci-runtime.list"
+  $ curl -fsSL http://download.opensuse.org/repositories/home:clearlinux:preview:clear-containers-2.1/xUbuntu_16.10/Release.key | sudo apt-key add -
+  $ sudo apt-get update
+  $ sudo apt-get install cc-oci-runtime
+
+
+Install docker 1.12
+-------------------
+
+::
+
+  $ sudo apt-get install apt-transport-https ca-certificates
+  $ curl -fsSL https://yum.dockerproject.org/gpg | sudo apt-key add -
+  $ sudo add-apt-repository \
+       "deb https://apt.dockerproject.org/repo/ \
+       ubuntu-$(lsb_release -cs) \
+       main"
+  $ sudo apt-get update
+  $ sudo apt-get purge lxc-docker
+  $ sudo apt-get install docker-engine=1.12.1-0~xenial
+
+Reference: https://docs.docker.com/engine/installation/linux/ubuntu/
+
+Configure docker to use Clear Containers by default
+---------------------------------------------------
+
+::
+
+  $ sudo mkdir -p /etc/systemd/system/docker.service.d/
+  $ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
+
+  [Service]
+  ExecStart=
+  ExecStart=/usr/bin/dockerd -D --add-runtime cor=/usr/bin/cc-oci-runtime --default-runtime=cor
+
+Restart the docker systemd service
+----------------------------------
+
+::
+
+  $ sudo systemctl daemon-reload
+  $ sudo systemctl restart docker
+
+Enable and Start cc-proxy service
+----------------------------------
+
+::
+
+  $ sudo systemctl enable cc-proxy
+  $ sudo systemctl start cc-proxy
+
+
+Run a Clear Container
+---------------------
+
+You are now ready to run Clear Containers. For example::
+
+  $ sudo docker run -ti ubuntu bash
+
+Notes
+-----
+
+You can override the default runtime docker will use by specifying ``--runtime $runtime`` (``$runtime`` can be either ``cor`` or ``runc`` (dockers default)). For example, to specify explicitly that you wish to use the Clear Containers runtime::
+
+  $ sudo docker run --runtime cor -ti ubuntu bash
+
+
+Increase limits (optional)
+--------------------------
+
+If you are running a recent enough kernel (4.3+), you should consider increasing the ``TasksMax=`` systemd setting. Without this, the number of Clear Containers you are able to run will be limited.
+
+Run the commands below and if they display ``OK``, proceed, else skip this section::
+
+  $ grep -q ^pids /proc/cgroups && echo OK
+
+Assuming you got an ``OK``::
+
+  $ cd /etc/systemd/system/docker.service.d/
+  $ sudo vi /etc/systemd/system/docker.service.d/clr-containers.conf
+
+  [Service]
+  # Allow maximum number of containers to run.
+  TasksMax=infinity
