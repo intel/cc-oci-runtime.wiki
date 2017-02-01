@@ -2,32 +2,25 @@
 .. sectnum::
 -----
 
-Install pixman
---------------
-
-::
-
-  $ sudo apt-get update
-  $ sudo apt-get install libpixman-1-0
-
-This will be required by the ``qemu-lite`` packaged installed automatically when you install the runtime.
-
 Install the Clear Containers runtime
 ------------------------------------
+
+Setup the Repository
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
   $ sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.0/xUbuntu_16.04/ /' >> /etc/apt/sources.list.d/cc-oci-runtime.list"
 
-Install OBS key
-~~~~~~~~~~~~~~~
+Add Clear Containers GPG Key
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  $ curl -sL http://download.opensuse.org/repositories/home:clearlinux:preview:clear-containers-2.0/xUbuntu_16.04/Release.key | sudo apt-key add -
+  $ curl -fsSL http://download.opensuse.org/repositories/home:clearlinux:preview:clear-containers-2.0/xUbuntu_16.04/Release.key | sudo apt-key add -
 
-Install main package
-~~~~~~~~~~~~~~~~~~~~
+Install cc-oci-runtime package
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Dependencies will also be automatically installed::
 
