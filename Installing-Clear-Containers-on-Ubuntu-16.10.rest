@@ -54,8 +54,8 @@ Enable and Start cc-proxy service
 
 ::
 
-  $ sudo systemctl enable cc-proxy
-  $ sudo systemctl start cc-proxy
+  $ sudo systemctl enable cc-proxy.socket
+  $ sudo systemctl start cc-proxy.socket
 
 
 Run a Clear Container
