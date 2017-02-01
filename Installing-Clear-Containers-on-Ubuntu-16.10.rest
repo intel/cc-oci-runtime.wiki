@@ -49,7 +49,7 @@ Restart the docker systemd service
   $ sudo systemctl daemon-reload
   $ sudo systemctl restart docker
 
-Enable and Start cc-proxy service
+Enable and start cc-proxy systemd socket
 ----------------------------------
 
 ::
