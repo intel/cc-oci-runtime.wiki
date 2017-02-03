@@ -25,7 +25,7 @@ Install docker 1.12
        ubuntu-$(lsb_release -cs) \
        main"
   $ sudo apt-get update
-  $ sudo apt-get install docker-engine=1.12.6-0~ubuntu-xenial
+  $ sudo apt-get install docker-engine=1.12.1-0~xenial
 
 Reference: https://docs.docker.com/engine/installation/linux/ubuntu/
 
