@@ -37,7 +37,7 @@ This setup will launch kubernetes with the CRI-O socket as its main CRI endpoint
 # cp seccomp.json /etc/ocid/
 # make install.tools
 # make
-# ./ocid --runtime=`which cc-oci-runtime` --conmon $GOPATH/src/github.com/sameo/cri-o/conmon/conmon --debug &
+# ./ocid --runtime=`which cc-oci-runtime` --conmon $GOPATH/src/github.com/kubernetes-incubator/cri-o/conmon/conmon --debug &
 ```
 
 * Install the CNI plugins
