@@ -1,0 +1,4 @@
+Please follow the instructions on the next link:
+
+`Installing Clear Containers on CentOS 7 <https://github.com/01org/cc-oci-runtime/blob/master/documentation/Installing-Clear-Containers-on-Centos-7.md>`_
+
