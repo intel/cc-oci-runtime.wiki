@@ -45,12 +45,6 @@ Not supported
 
 
 
-Running a workload as a non-``root`` user/group
------------------------------------------------
-
-The runtime currently ignores the request to run the workload as a non-root user and/or group, defaulting to running as the ``root`` user (inside the Clear Container).
-
-- See https://github.com/01org/cc-oci-runtime/issues/20
 
 Annotations
 -----------
