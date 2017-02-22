@@ -5,7 +5,7 @@
   * [Fedora](https://github.com/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Fedora-25)
   * [Ubuntu](https://github.com/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Ubuntu-16.10)
 * [[Debugging]]
-* [[Limitations]]
+* [[Limitations-2.1.0]]
 * [Kubernetes](https://github.com/01org/cc-oci-runtime/wiki/Clear-Containers-and-Kubernetes)
 * [[FAQ]]
 
