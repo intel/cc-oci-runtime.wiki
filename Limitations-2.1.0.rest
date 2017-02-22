@@ -71,6 +71,24 @@ causes any sudo operations in the terminal to fail later after the container has
 
 - See https://github.com/01org/cc-oci-runtime/issues/571
  
+CPU and memory
+--------------
+
+When a container is created the guest memory and CPU configuration
+is fixed:
+
+- Memory: 2GB
+- CPUs: cpus=2,sockets=1,cores=2,threads=1
+
+This default configuration is defined in the file data/hypervisor.args .
+
+Hence, the following items are not supported:
+
+- Unconstrained memory and CPU containers
+- docker run -m MEMORY  is not supported 
+- docker run --cpus= is not supported 
+- docker update
+
 Miscellaneous
 -------------
 
