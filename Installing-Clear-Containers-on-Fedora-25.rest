@@ -8,7 +8,7 @@ Install the Clear Containers runtime
 ::
 
   $ sudo -E dnf config-manager --add-repo http://download.opensuse.org/repositories/home:clearlinux:preview:clear-containers-2.1/Fedora_25/home:clearlinux:preview:clear-containers-2.1.repo
-  $ sudo dnf install cc-oci-runtime linux-container
+  $ sudo dnf install cc-oci-runtime
 
 Install docker 1.12
 -------------------
