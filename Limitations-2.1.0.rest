@@ -4,7 +4,7 @@
 ``Limitations``
 =============
 
-This is still early code and the OCI standard has not yet reached version `1.0.0`, hence there are a few feature gaps, cc-oci-runtime currently works with all the 1.0.0 release candidates.
+This is still early code and the OCI standard has not yet reached version `1.0.0`, hence there are a few feature gaps, cc-oci-runtime currently works with all the `1.0.0` release candidates.
 
 The page documents those gaps, all of which are being worked on.
 
