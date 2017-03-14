@@ -31,8 +31,8 @@ Run a Clear Container with networking disabled (only localhost is available)
 
     $ sudo docker run -it --net=none $image
 
-Not supported
-~~~~~~~~~~~~~
+Unsupported network types
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``--net=host``
     Doesn't make immediate sense when using a VM. It may be possible to "fake it" well enough for some use cases in the future (`#81 <https://github.com/01org/cc-oci-runtime/issues/81>`_). 
@@ -40,10 +40,11 @@ Not supported
 ``--net=containers``
     We don't support "joining" an already existing VM at the moment (`#82 <https://github.com/01org/cc-oci-runtime/issues/82>`_)
 
-.. _#82: 
 
+Adding networks dynamically 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-
+The current OCI runtime doesn't support adding networks to an already running container using `docker network connect`. We currently only setup the VM network configuration with what is defined by the CNM plugin at startup time. It would be possible to watch the networking namespace to discover and propagate new networks at runtime but it's not implemented today (tracked in issue `#388 <https://github.com/01org/cc-oci-runtime/issues/388>`_). 
 
 
 Annotations
