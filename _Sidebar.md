@@ -1,12 +1,13 @@
 **Usage**
 * [[Installation]]
-  * [Clear Linux](https://github.com/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Clear-Linux)
-  * [CentOS](https://github.com/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Centos-7)
-  * [Fedora](https://github.com/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Fedora-25)
-  * [Ubuntu](https://github.com/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Ubuntu-16.10)
+  * [Clear Linux](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Clear-Linux)
+  * [CentOS](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Centos-7)
+  * [Fedora](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Fedora-25)
+  * [Ubuntu](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Ubuntu-16.10)
 * [[Debugging]]
 * [[Limitations-2.1.0]]
-* [Kubernetes](https://github.com/01org/cc-oci-runtime/wiki/Clear-Containers-and-Kubernetes)
+* [Architecture](/01org/cc-oci-runtime/blob/master/documentation/architecture.md)
+* [Kubernetes](/01org/cc-oci-runtime/wiki/Clear-Containers-and-Kubernetes)
 * [[FAQ]]
 
 **Development**
