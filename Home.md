@@ -6,6 +6,8 @@ Whilst the [main repository page](/01org/cc-oci-runtime) contains a lot of docum
 
 The first place you probably want to go is the [Installation](/01org/cc-oci-runtime/wiki/Installation) page.
 
+If you want to learn about the architecture, please see the [Clear Containers Architecture](/01org/cc-oci-runtime/blob/master/documentation/architecture.md) page.
+
 ## External Links ##
 
 - Clear Containers project page:
