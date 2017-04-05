@@ -27,3 +27,42 @@ If you do not need to retain your containers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you don't care about the containers you previously created using the ``aufs`` driver, you could consider deleting ``/var/lib/docker/`` and restarting the docker service.
+
+``docker run`` gives the error "``invalid character '/' after object key:value pair``"
+--------------------------------------------------------------------------------------
+
+If you see this error::
+
+ $ docker run -ti --runtime cor busybox sh
+ docker: Error response from daemon: invalid character '/' after object key:value pair.
+
+... you have probably configured docker to use the helper script "``cc-oci-runtime.sh``" as documented on the `Debugging page <https://github.com/01org/cc-oci-runtime/wiki/Debugging>`_. The issue is that Docker will refuse to use the runtime if you quote the path to the runtime:
+
+- **BAD** (runtime contains quote marks)::
+
+    ExecStart=/usr/bin/dockerd -D --add-runtime cor="/usr/bin/cc-oci-runtime.sh" --default-runtime=cor
+
+- **BAD** (runtime contains quote marks)::
+
+    ExecStart=/usr/bin/dockerd -D --add-runtime cor="cc-oci-runtime.sh" --default-runtime=cor
+
+- Good (no quotes)::
+
+    ExecStart=/usr/bin/dockerd -D --add-runtime cor=/usr/bin/cc-oci-runtime.sh --default-runtime=cor
+
+- Good (no quotes)::
+
+    ExecStart=/usr/bin/dockerd -D --add-runtime cor=cc-oci-runtime.sh --default-runtime=cor
+
+This seems to be a bug with the way docker parses option arguments.
+
+To resolve the issue:
+
+- Edit the file and remove the quotes
+- Force systemd to reload the config file::
+
+    sudo systemctl daemon-reload
+
+- Restart the docker daemon::
+
+    sudo systemctl restart docker
