@@ -11,6 +11,6 @@
 * [[FAQ]]
 
 **Development**
-* [Contributing](CONTRIBUTING.md)
+* [Contributing](/01org/cc-oci-runtime/blob/master/CONTRIBUTING.md)
 * [[Release Process]]
 * [[GateKeeper Schedule]]
