@@ -1,48 +1,39 @@
-# PR reviews
+The Intel® Clear Containers project follows the semantic [versioning](http://semver.org/) and will have a release each Friday.
 
-The `master` branch is integrated with [Pull Approve](https://pullapprove.com/). This provides a neat way to encapsulate our review process in an automated fashion:
+Versions are in the form "MAJOR.MINOR.PATCH", examples are: "2.1.1", "2.1.0-rc.5", or "99.123.77+foo.bar.baz.5".
+- When PATCH increases, the new release contains important security fixes and an upgrade is recommended.
+- When MINOR increases, the new release added new features without changing the existing behavior.
+- When MAJOR increases, the new release added new features, bug fixes, or both which change the behavior from the previous release.
 
-- All commits must have a "`Signed-off-by`" entry.
-- Two Team members are required to code review and approve every PR.
-- All QA tests must pass before a PR is approved.
-- A QA sign-off is required signifying that the QA tests passed.
-- All questions have been answered
+PATCH can contain extra details after the number. Dashes denote pre-release versions. "2.1.0-rc.5" in the example denotes the fifth release candidate for release 2.1.0. Plus signs denote other details. In our example, "+foo.bar.baz.5" is additional information regarding release 99.123.77.
 
-  (if not possible, raise a new issue referencing the PR to avoid the question / potential problem being lost).
+MAJOR releases will likely require a change f the container manager version used, for example Docker\*. Please refer to the release notes for further details on this regard.
 
-The file which controls this process is [`.pullapprove.yml`](https://github.com/01org/cc-oci-runtime/blob/master/.pullapprove.yml).
+## Release checklist
+To always have a stable and fully functional version of Intel® Clear Containers working on all supported distributions, ensure the following automatic and manual tasks are performed:
 
-## How to mark a PR as approved
+1. The HEAD commit of the master branch will be tested using the tests included in the source code within the `tests` directory.
+	* HEAD must not contain any medium or high impact issues as reported by [coverity][coverity-scan].
+2. Once the tests pass, same commit used in step 1 will be tagged and released as a release candidate. Otherwise, a new issue will be filed in the  [cc-oci-runtime issue tracker][issues] on GitHub\*.
+	* versions.txt must be updated with package versions used by the release.
+3. The new [OBS][opensuse] packages will be generated using latest public release candidate.
+4. Tests will run for each [OBS][opensuse] package.
+	- Manual tests
+		* Installation test.
+		* Package signature test.
+	- Automated tests
+		* Integration tests included in the source code under the `tests/integration` directory.
+5. When the tests pass, the same commit will be tagged and used to release the stable version. Otherwise, a new issue is filed and reported to the maintainers or the release manager.
+6. Release notes must be provided on GitHub. The release notes must document:
+	* A brief summary of *known issues*, pointing to the appropriate Issues/PRs.
+	* The version or versions of Docker supported by the release.
+	* The version of Clear Container image used by the release.
+	* The installation instructions link.
+	* Any common vulnerabilities and exposures (CVEs) fixed with links to the CVE database.
+7. Release details will be posted to the public mailing list.
+8. Public IRC channel will be updated with a link to the latest release.
 
-If you review a PR and decide it should be approved, add **one** of the following "special comments" **at the start of a line**:
 
-- `lgtm`
-- `LGTM`
-- `+1`
-- `Approve`
-- `Approved`
-
-### Correct: this will be considered as an approval
-
-    lgtm.
-
-### Correct: this will be considered as an approval because the line still starts with "lgtm"
-
-    lgtm. I love the way you implemented the foo() function! :-)
-
-### Incorrect: this will **NOT** count as an approval
-
-    This line contains the same lgtm string. But, because the "lgtm" doesn't start at the beginning of a line,
-    it will not count as an approval.
-
----
-# Continuous Integration (CI)
-
-[Travis](https://travis-ci.org/01org/cc-oci-runtime) is employed for our CI process. Every commit to the `master` branch is tested by Travis to ensure the code builds and all unit and functional tests in the `tests/` directory in the git repository pass successfully.
-
-Further, all branches that have associated PRs (Pull Requests) associated with them are expected to build cleanly in Travis before the PR will be merged. Additionally, they must also pass all our QA teams tests; each PR raised will have the full suite of tests run on it (Travis only runs a subset due to limitations in that environment). If the QA tests pass, QA will add a `qa-passed` comment, otherwise a `qa-failed` comment will be added. These special comments form an integral part of the pullapprove process - no PR can be merged until they pass the QA tests.
-
-On a daily basis, our QA team will take the latest commit in the `master` branch and run a further barrage of tests on it. If those tests pass, they will push a "daily tag" which is a git tag in ISO-8601 format (`YYYY-MM-DD`). They will also trigger a daily [Coverity Scan](https://scan.coverity.com/projects/01org-cc-oci-runtime) by merging the tested `master` commit into the `coverity_scan` branch.
-
-Periodically, an [Open Build Service (OBS)](https://build.opensuse.org/project/show/home:clearlinux:preview) run will be triggered to generate new distribution-specific packages.
-
+[coverity-scan]: https://scan.coverity.com/projects/01org-cc-oci-runtime
+[issues]: https://github.com/01org/cc-oci-runtime/issues
+[opensuse]: https://build.opensuse.org/package/show/home:clearlinux:preview:clear-containers-2.1/cc-oci-runtime
