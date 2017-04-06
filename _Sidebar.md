@@ -11,6 +11,6 @@
 * [[FAQ]]
 
 **Development**
-* [[Contributing]]
+* [Contributing](CONTRIBUTING.md)
 * [[Release Process]]
 * [[GateKeeper Schedule]]
