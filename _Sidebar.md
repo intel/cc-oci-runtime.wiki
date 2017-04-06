@@ -11,5 +11,6 @@
 * [[FAQ]]
 
 **Development**
+* [[Contributing]]
 * [[Release Process]]
 * [[GateKeeper Schedule]]
