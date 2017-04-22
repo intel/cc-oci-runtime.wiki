@@ -1,4 +1,16 @@
-This page describes how to run Kubernetes on top of Clear Containers 2.1
+Running Kubernetes on top of Clear Containers 2.1
+=================
+
+* [Kubernetes](#kubernetes)
+* [Problem statement](#problem-statement)
+* [Solution](#solution)
+* [Clear Containers as a bare metal runtime for Kubernetes](#clear-containers-as-a-bare-metal-runtime-for-kubernetes)
+   * [Requirements](#requirements)
+   * [Install Kubernetes 1.6](#install-kubernetes-16)
+   * [Install Clear Containers 2.1.4](#install-clear-containers-214)
+   * [Install CRI-O](#install-cri-o)
+   * [Install runc 1.0.0-rc3](#install-runc-100-rc3)
+   * [Configure, start and stop the Kubernetes cluster](#configure-start-and-stop-the-kubernetes-cluster)
 
 ## Kubernetes
 [Kubernetes](https://kubernetes.io/docs/whatisk8s/) is a Google project and the dominant container orchestration engine.
@@ -7,7 +19,7 @@ Kubernetes clusters run [containers pods](https://kubernetes.io/docs/user-guide/
 
 By default Kubernetes runs the full Docker stack to start pods and containers within a pod. Rkt is an alternative container runtime for Kubernetes.
 
-## Problem Statement
+## Problem statement
 A Docker controlled Clear Container will start one VM per container. Providing the kubernetes pod semantics with one VM per container is very challenging, especially from a networking standpoint.
 Instead Clear Containers should be able to start one VM per pod and launch containers within those VMs/Pods.
 
