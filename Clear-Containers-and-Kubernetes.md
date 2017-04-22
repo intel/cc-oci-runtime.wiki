@@ -16,86 +16,213 @@ With the recent addition of [the Container Runtime Interface (CRI)](http://blog.
 
 [CRI-O](https://github.com/kubernetes-incubator/cri-o) is the main OCI compatible CRI implementation and now supports Clear Containers.
 
-## Local Kubernetes and Clear Containers setup
-Due to Clear Containers lacking support for host networking, we can only run Kubernetes locally for now. 
+## Clear Containers as a bare metal runtime for Kubernetes
 
-On a networking enabled Kubernetes cluster, [kube-proxy](https://kubernetes.io/docs/admin/kube-proxy/) is launched as a privileged container running on the host networking namespace on each kubernetes node. It will set some local iptables rules for example, and needs access to the host networking namespace. As of 2.1.0-rc.3, Clear Containers can thus not launch kube-proxy containers and we can only run a local setup.
-
-This setup will launch kubernetes with the CRI-O socket as its main CRI endpoint.
+We are going to describe how to deploy a bare metal Kubernetes cluster that uses Clear Containers as its container runtime and CRI-O as its CRI server.
 
 ### Requirements
-* Tested on Fedora 25
-* Clear Containers 2.1.0-rc.3 [installed](https://github.com/01org/cc-oci-runtime/wiki/Installation)
 
-### Setup
+We will be running a bare metal k8s cluster on 2 physical machines. `k8s-master` will be the master node and `k8s-node` will be the minion.
 
-* Fetch and start CRI-O:
-```bash
-# go get -d github.com/kubernetes-incubator/cri-o
+Both machines run [Ubuntu 16.04.2 server](https://www.ubuntu.com/download/server/thank-you?version=16.04.2&architecture=amd64)
+
+### Install Kubernetes 1.6
+
+1. Update your machines
+```
+# apt-get update && apt-get install -y apt-transport-https
+```
+
+2. Use the unstable Ubuntu packages to install the Kubernetes 1.6 packages (with default CRI support)
+```
+# cat <<EOF > /etc/apt/sources.list.d/kubernetes.list
+deb http://apt.kubernetes.io/ kubernetes-xenial-unstable main
+EOF
+# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+# apt-get upgrade
+```
+
+3. Install docker and the Kubernetes packages
+```
+# apt-get install -y docker.io kubelet kubeadm kubectl kubernetes-cni
+```
+
+
+### Install Clear Containers 2.1.4
+
+```
+# sh -c "echo 'deb http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.1/xUbuntu_$(lsb_release -rs)/ /' >> /etc/apt/sources.list.d/cc-oci-runtime.list"
+# curl -fsSL https://download.opensuse.org/repositories/home:clearlinux:preview:clear-containers-2.1/xUbuntu_$(lsb_release -rs)/Release.key | sudo apt-key add -
+# apt-get update
+# apt-get install -y cc-oci-runtime
+```
+
+### Install CRI-O
+
+1. Install all CRI-O dependencies
+```
+# apt-get install libseccomp2 libseccomp-dev seccomp libdevmapper-dev libdevmapper1.02.1 libgpgme11 libgpgme11-dev libglib2.0-dev aufs-tools golang-go btrfs-tools
+```
+
+2. Fetch, build and install CRI-O
+```
+# mkdir ~/go
+# export GOPATH=~/go
+# go get github.com/kubernetes-incubator/cri-o
+# go get github.com/cpuguy83/go-md2man
 # cd $GOPATH/src/github.com/kubernetes-incubator/cri-o
-# mkdir -p /etc/ocid/
+# make && make install
+# mkdir /etc/ocid
+# mkdir /etc/containers
+# mkdir /var/lib/etcd
 # cp seccomp.json /etc/ocid/
-# make install.tools
-# make
-# ./ocid --runtime=`which cc-oci-runtime` --conmon $GOPATH/src/github.com/kubernetes-incubator/cri-o/conmon/conmon --debug &
+# cp test/policy.json /etc/containers/
 ```
 
-* Install the CNI plugins
-```bash
-# go get -d github.com/containernetworking/cni
-# cd $GOPATH/src/github.com/containernetworking/cni`
-# ./build
-# mkdir -p /opt/cni/bin
-# cp bin/* /opt/cni/bin/
-# mkdir -p /etc/cni/net.d
-# sh -c 'cat >/etc/cni/net.d/10-mynet.conf <<-EOF
-{
-    "cniVersion": "0.2.0",
-    "name": "mynet",
-    "type": "bridge",
-    "bridge": "cni0",
-    "isGateway": true,
-    "ipMasq": true,
-    "ipam": {
-        "type": "host-local",
-        "subnet": "10.88.0.0/16",
-        "routes": [
-            { "dst": "0.0.0.0/0" }
-        ]
-    }
-}
-EOF'
+3. Install the CRI-O systemd service file
+```
+# sh -c 'echo "[Unit]
+Description=OCI-based implementation of Kubernetes Container Runtime Interface
+Documentation=https://github.com/kubernetes-incubator/cri-o
 
-# mkdir -p /etc/containers
-# sh -c 'cat >/etc/containers/policy.json <<-EOF
-{
-    "default": [
-        {
-            "type": "insecureAcceptAnything"
-        }
-    ]
-}
-EOF'
+[Service]
+ExecStart=/usr/local/bin/ocid --debug
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target" > /etc/systemd/system/ocid.service'
 ```
 
-* Install kubernetes and cfssl
-```bash
-# go get -d github.com/cloudflare/cfssl/cmd/...
-# curl -L https://github.com/coreos/etcd/releases/download/v3.0.15/etcd-v3.0.15-linux-amd64.tar.gz -o /tmp/etcd-v3.0.15-linux-amd64.tar.gz
-# mkdir -p /tmp/test-etcd && tar xzvf /tmp/etcd-v3.0.15-linux-amd64.tar.gz -C /tmp/test-etcd --strip-components=1
-# cp /tmp/test-etcd/etcd /usr/bin/
-# go get -d k8s.io/kubernetes
-# cd $GOPATH/src/k8s.io/kubernetes
-# git reset --hard dca0b2a73d6daf89924c1aa7469bd3ea63cf1f5f
-# sed -i 's/--cgroup-root=${CGROUP_ROOT}/--cgroup-root=${CGROUP_ROOT} --runtime-request-timeout=5m/'  hack/local-up-cluster.sh
-# 
-# EXPERIMENTAL_CRI=true CONTAINER_RUNTIME=remote CONTAINER_RUNTIME_ENDPOINT=/var/run/ocid.sock ./hack/local-up-cluster.sh
+4. Install the CRI-O configuration file
+
+We need to install a Clear Containers customized CRI-O configuration file:
+
+```
+# wget https://gist.githubusercontent.com/sameo/178398d932fe332f25d894f3ff9b02bb/raw/7dfe8a0e295803328cd890a687458c6c351be2db/ocid-cor.conf -O /etc/ocid/ocid.conf
 ```
 
-* Start a nginx pod
-```bash
-# cluster/kubectl.sh get nodes
-# cluster/kubectl.sh run nginx --image=nginx -- nginx '-g' 'daemon off;'
-# cluster/kubectl.sh get pods
-# curl $(cluster/kubectl.sh get -o json pods $POD_NAME | jq -r '.status.podIP')
+5. Enable and start ocid
+
+```
+# systemctl daemon-reload
+# systemctl enable ocid
+# systemctl start ocid
+```
+
+### Install runc 1.0.0-rc3
+
+CRI-O 0.2+ needs a runtime that supports at least version 1.0.0-rc5 of the OCI spec. `runc` 1.0.0-rc3 meets that requirement:
+
+```
+# go get -u github.com/opencontainers/runc
+# cd $GOPATH/src/github.com/opencontainers/runc
+# git reset --hard v1.0.0-rc3
+# make && make install
+```
+
+### Configure, start and stop the Kubernetes cluster
+
+
+1. Modify the kubelet systemd service for kubelete to use ocid
+
+```
+# sh -c 'echo "[Service]
+Environment=\"KUBELET_KUBECONFIG_ARGS=--kubeconfig=/etc/kubernetes/kubelet.conf --require-kubeconfig=true\"
+Environment=\"KUBELET_SYSTEM_PODS_ARGS=--pod-manifest-path=/etc/kubernetes/manifests --allow-privileged=true\"
+Environment=\"KUBELET_NETWORK_ARGS=--network-plugin=cni --cni-conf-dir=/etc/cni/net.d --cni-bin-dir=/opt/cni/bin\"
+Environment=\"KUBELET_DNS_ARGS=--cluster-dns=10.96.0.10 --cluster-domain=cluster.local\"
+Environment=\"KUBELET_AUTHZ_ARGS=--authorization-mode=Webhook --client-ca-file=/etc/kubernetes/pki/ca.crt\"
+Environment=\"KUBELET_EXTRA_ARGS=--enable-cri --container-runtime=remote --container-runtime-endpoint=/var/run/ocid.sock --runtime-request-timeout=30m\"
+ExecStart=
+ExecStart=/usr/bin/kubelet \$KUBELET_KUBECONFIG_ARGS \$KUBELET_SYSTEM_PODS_ARGS \$KUBELET_NETWORK_ARGS \$KUBELET_DNS_ARGS \$KUBELET_AUTHZ_ARGS \$KUBELET_EXTRA_ARGS" > /etc/systemd/system/kubelet.service.d/10-kubeadm.conf'
+```
+
+2. Restart kubelet
+```
+# systemctl daemon-reload
+# systemctl restart kubelet
+```
+3. Bring the Kubernetes master up
+
+We will use `kubeadm` for bringing the Kubernetes master up, through a wrapper script:
+
+```
+# wget https://gist.githubusercontent.com/sameo/cf92f65ae54a87807ed294f3de658bcf/raw/95d9a66a2268b779dbb25988541136d1ed2fbfe2/flannel.yaml -O /etc/kubernetes/flannel.yaml
+# wget https://gist.githubusercontent.com/sameo/c2ae717bb8404068235164572acff16d/raw/8e3f2c60b565e9e3cd49d71a0e01d55fea0f9797/k8s-bring-up.sh -O ~/k8s-bring-up.sh
+# chmod a+x ~/k8s-bring-up.sh
+# ~/k8s-bring-up.sh
+[kubeadm] WARNING: kubeadm is in beta, please do not use it for production clusters.
+[init] Using Kubernetes version: v1.6.0
+[init] Using Authorization mode: RBAC
+[preflight] Running pre-flight checks
+[preflight] Starting the kubelet service
+[certificates] Generated CA certificate and key.
+[certificates] Generated API server certificate and key.
+[certificates] API Server serving cert is signed for DNS names [k8s-node kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local] and IPs [10.96.0.1 192.168.1.26]
+[certificates] Generated API server kubelet client certificate and key.
+[certificates] Generated service account token signing key and public key.
+[certificates] Generated front-proxy CA certificate and key.
+[certificates] Generated front-proxy client certificate and key.
+[certificates] Valid certificates and keys now exist in "/etc/kubernetes/pki"
+[kubeconfig] Wrote KubeConfig file to disk: "/etc/kubernetes/kubelet.conf"
+[kubeconfig] Wrote KubeConfig file to disk: "/etc/kubernetes/controller-manager.conf"
+[kubeconfig] Wrote KubeConfig file to disk: "/etc/kubernetes/scheduler.conf"
+[kubeconfig] Wrote KubeConfig file to disk: "/etc/kubernetes/admin.conf"
+[apiclient] Created API client, waiting for the control plane to become ready
+[apiclient] All control plane components are healthy after 15.022481 seconds
+[apiclient] Waiting for at least one node to register
+[apiclient] First node has registered after 5.501618 seconds
+[token] Using token: dada4d.1a1eeac3808e6d6d
+[apiconfig] Created RBAC rules
+[addons] Created essential addon: kube-proxy
+[addons] Created essential addon: kube-dns
+
+Your Kubernetes master has initialized successfully!
+
+To start using your cluster, you need to run (as a regular user):
+
+  sudo cp /etc/kubernetes/admin.conf $HOME/
+  sudo chown $(id -u):$(id -g) $HOME/admin.conf
+  export KUBECONFIG=$HOME/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  http://kubernetes.io/docs/admin/addons/
+
+You can now join any number of machines by running the following on each node
+as root:
+
+  kubeadm join --token dada4d.1a1eeac3808e6d6d 192.168.1.26:6443
+
+Starting flannel...serviceaccount "flannel" created
+clusterrolebinding "flannel" created
+clusterrole "flannel" created
+serviceaccount "calico-policy-controller" created
+configmap "kube-flannel-cfg" created
+daemonset "kube-flannel-ds" created
+Done.
+Restarting kube-dns...Done.
+
+```
+
+At that point your Kubernetes master node is up and running, with a flannel networking overlay.
+You can now add nodes to the cluster by running (from the cluster nodes):
+
+```
+kubeadm join --token dada4d.1a1eeac3808e6d6d 192.168.1.26:6443
+```
+
+Your cluster is now ready to schedule container workloads.
+
+4. Tear the k8s cluster down
+
+Unfortunately, CRI-O is not completely cleaned up when getting called by `kubeadm reset`. We need to do some additional cleaning.
+
+Both `kubeadm reset` and the additional CRI-O cleanup are combined in one script:
+
+```
+# wget https://gist.githubusercontent.com/sameo/de7830848f3a65535f4e9660277f766f/raw/33e100625178df90098df66f391f97802e2eb224 ~/k8s-tear-down.sh
+# chmod a+x ~/k8s-tear-down.sh
+# ~/k8s-tear-down.sh
 ```
