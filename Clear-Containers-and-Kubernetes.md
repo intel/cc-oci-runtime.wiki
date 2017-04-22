@@ -30,7 +30,7 @@ Both machines run [Ubuntu 16.04.2 server](https://www.ubuntu.com/download/server
 
 1. Update your machines
 ```
-# apt-get update && apt-get install -y apt-transport-https
+# apt-get update && apt-get upgrade && apt-get install -y apt-transport-https
 ```
 
 2. Use the unstable Ubuntu packages to install the Kubernetes 1.6 packages (with default CRI support)
@@ -39,14 +39,9 @@ Both machines run [Ubuntu 16.04.2 server](https://www.ubuntu.com/download/server
 deb http://apt.kubernetes.io/ kubernetes-xenial-unstable main
 EOF
 # curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
-# apt-get upgrade
-```
-
-3. Install docker and the Kubernetes packages
-```
+# apt-get update
 # apt-get install -y docker.io kubelet kubeadm kubectl kubernetes-cni
 ```
-
 
 ### Install Clear Containers 2.1.4
 
