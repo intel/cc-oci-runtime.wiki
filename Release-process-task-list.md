@@ -1,14 +1,14 @@
-- [ ] Test the HEAD commit of the master branch using the tests included in the source code within the ```tests/``` directory
-- [ ] Tag and release as a release candidate the HEAD commit of the master
-- [ ] Update ```versions.txt``` with package versions used by the release
-- [ ] Generate OBS packages using latest public release candidate
+- [ ] Test the HEAD commit of the master branch using the tests included in the source code within the ```tests/``` directory.
+- [ ] Tag and release as a release candidate the HEAD commit of the master.
+- [ ] Update ```versions.txt``` with package versions used by the release.
+- [ ] Generate OBS packages using latest public release candidate.
 - [ ] Test OBS packages
 	- [ ] Manual tests
 		- [ ] Installation test.
 		- [ ] Package signature test.
 	- [ ] Automated tests
 		- [ ] Integration tests included in the source code under the tests/integration directory.
-- [ ] Tag release using the same commit of the last release candidate
-- [ ] Write release notes
-- [ ] Post release details on the public mailing list
-- [ ] Update public IRC channel with a link to the latest release
+- [ ] Tag release using the same commit of the latest release candidate.
+- [ ] Write release notes.
+- [ ] Post release details on the public mailing list.
+- [ ] Update public IRC channel with a link to the latest release.
