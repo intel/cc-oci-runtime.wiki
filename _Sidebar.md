@@ -13,5 +13,5 @@
 **Development**
 * [Contributing](/01org/cc-oci-runtime/blob/master/CONTRIBUTING.md)
 * [[Release Process]]
-  * [[Release process task list]]
+* [[Release Checklist]]
 * [[GateKeeper Schedule]]
