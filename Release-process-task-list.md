@@ -9,6 +9,11 @@
 	- [ ] Automated tests
 		- [ ] Integration tests included in the source code under the tests/integration directory.
 - [ ] Tag release using the same commit of the latest release candidate.
-- [ ] Write release notes.
+- [ ] Write release notes:
+  - [ ] Brief summary of known issues, pointing to the appropriate Issues/PRs.
+  - [ ] Version (or range of versions) of Docker supported by the release.
+  - [ ] Version of Clear Container image used by the release.
+  - [ ] Add links to Installation instructions.
+  - [ ] Document any common vulnerabilities and exposures (CVEs) fixed with links to the CVE database.
 - [ ] Post release details on the public mailing list.
 - [ ] Update public IRC channel with a link to the latest release.
