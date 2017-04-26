@@ -10,9 +10,9 @@ Versions are in the form `MAJOR.MINOR.PATCH`, examples are: `2.1.1`, `2.1.0-rc.5
 `MAJOR` releases will likely require a change of the container manager version used, for example Docker\*. Please refer to the release notes for further details on this regard.
 
 ## Release checklist
-To always have a stable and fully functional version of Intel® Clear Containers working on all supported distributions, a new issue to handle tracking the new release will be filed. The issue description must contain the [Release process task list][task-list] and must be fixed and closed before release a new version.
+To always have a stable and fully functional version of Intel® Clear Containers working on all supported distributions, a new issue to handle tracking the new release will be filed. The issue description must contain the [Release checklist][checklist] and it must be fixed and closed before release a new version.
 
 [coverity-scan]: https://scan.coverity.com/projects/01org-cc-oci-runtime
 [issues]: https://github.com/01org/cc-oci-runtime/issues
 [opensuse]: https://build.opensuse.org/package/show/home:clearlinux:preview:clear-containers-2.1/cc-oci-runtime
-[task-list]: https://github.com/01org/cc-oci-runtime/wiki/Release-process-task-list
+[checklist]: https://github.com/01org/cc-oci-runtime/wiki/Release-Checklist
