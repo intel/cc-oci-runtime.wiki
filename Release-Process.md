@@ -1,3 +1,5 @@
+## Versioning
+
 The Intel® Clear Containers project follows the semantic [versioning](http://semver.org/) and will have a release each Friday.
 
 Versions are in the form `MAJOR.MINOR.PATCH`, examples are: `2.1.1`, `2.1.0-rc.5`, or `99.123.77+foo.bar.baz.5`.
