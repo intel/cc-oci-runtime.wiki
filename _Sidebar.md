@@ -15,3 +15,4 @@
 * [[Release Process]]
 * [[Release Checklist]]
 * [[GateKeeper Schedule]]
+* [[PR Review HOWTO]]
