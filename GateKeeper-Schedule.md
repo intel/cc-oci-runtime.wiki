@@ -2,6 +2,8 @@ Primary review and merge responsibilities for this project/repo rotate on a week
 
 The GateKeeper choices are paired to try and maintain a good spread across geographical areas and hence timezones.
 
+- See [[PR Review HOWTO]] for thoughts and advice on how to review PRs.
+
 | When | Who |
 |------|-----|
 | Mar6  | James ([jodh-intel](https://github.com/jodh-intel)) + Archana ([amshinde](https://github.com/amshinde)) |
