@@ -14,5 +14,6 @@
 * [Contributing](/01org/cc-oci-runtime/blob/master/CONTRIBUTING.md)
 * [[Release Process]]
 * [[Release Checklist]]
+* [[GateKeeper Process]]
 * [[GateKeeper Schedule]]
 * [[PR Review HOWTO]]
