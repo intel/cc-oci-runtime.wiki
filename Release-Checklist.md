@@ -12,7 +12,8 @@
 - [ ] Tag release using the same commit of the latest release candidate.
 - [ ] Write release notes:
   - [ ] Brief summary of known issues, pointing to the appropriate Issues/PRs.
-  - [ ] Version (or range of versions) of Docker supported by the release.
+  - [ ] Version of Docker (ideally range of versions, or "up to version X") supported by the release.
+  - [ ] Version of the OCI spec (ideally range of versions, or "up to version X") supported by the release.
   - [ ] Version of Clear Container image used by the release.
   - [ ] Add links to Installation instructions.
   - [ ] Document any common vulnerabilities and exposures (CVEs) fixed with links to the CVE database.
