@@ -6,7 +6,7 @@ This document attempts to capture some of the points to consider when reviewing 
   - Could the change introduce a potential issue? What additional checks would resolve it?
 
 - Reliability:
-  - what happens on failure? (Consider **every** possible failure)
+  - What happens on failure? (Consider **every** possible failure)
 
 - Performance:
   - Will this change negatively impact performance?
