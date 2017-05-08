@@ -2,7 +2,7 @@
 - [ ] Run Coverity Scan on HEAD commit and ensure no medium or high severity issues are reported.
 - [ ] Tag and release as a release candidate the HEAD commit of the master.
 - [ ] Update ```versions.txt``` with package versions used by the release and the cc-oci-runtime.
-- [ ] Update ```configure.ac``` with the ``cc-oci-runtime``` version.
+- [ ] Update ```configure.ac``` with the ```cc-oci-runtime``` version tagged.
 - [ ] Generate OBS packages using latest public release candidate.
 - [ ] Test OBS packages
 	- [ ] Manual tests
