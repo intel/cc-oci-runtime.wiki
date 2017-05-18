@@ -101,6 +101,28 @@ RestartSec=5
 WantedBy=multi-user.target" > /etc/systemd/system/ocid.service'
 ```
 
+If you're running behind a proxy, you'll need to specify that through environment variables. For example:
+```
+Environment="HTTP_PROXY=http://myproxy.example.com:8080" "NO_PROXY=example.com,.example.com,localhost"
+```
+
+And your CRI-O systemd service file would then look like:
+
+```
+# sh -c 'echo "[Unit]
+Description=OCI-based implementation of Kubernetes Container Runtime Interface
+Documentation=https://github.com/kubernetes-incubator/cri-o
+
+[Service]
+ExecStart=/usr/local/bin/ocid --debug
+Environment="HTTP_PROXY=http://myproxy.example.com:8080" "NO_PROXY=example.com,.example.com,localhost"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target" > /etc/systemd/system/ocid.service'
+```
+
 4. Install the CRI-O configuration file
 
 We need to install a Clear Containers customized CRI-O configuration file:
