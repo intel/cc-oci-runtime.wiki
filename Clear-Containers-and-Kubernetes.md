@@ -101,7 +101,7 @@ RestartSec=5
 WantedBy=multi-user.target" > /etc/systemd/system/ocid.service'
 ```
 
-If you're running behind a proxy, you'll need to specify that through environment variables. For example:
+**IMPORTANT NOTE:** If you're running behind a proxy, you'll need to specify that through environment variables. For example:
 ```
 Environment="HTTP_PROXY=http://myproxy.example.com:8080" "NO_PROXY=example.com,.example.com,localhost"
 ```
