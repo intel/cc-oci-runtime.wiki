@@ -50,7 +50,18 @@ The docker configuration needs to be updated to make use of the helper script, r
 Clear Linux
 -----------
 
-::
+Docker on Clear Linux now auto-detects which runtime to used based on the underlying hardware. If the system is capable of running Clear Containers, the runtime will automatically be set to `cc-oci-runtime`, if not it will be set to `runc`.
+
+This complicates enabling debugging slightly since the ``cc-oci-runtime.sh`` helper script cannot be configured to be used. Instead, you must run the commands below::
+
+  $ sudo mv /usr/bin/cc-oci-runtime /usr/bin/cc-oci-runtime.REAL
+  $ sudo ln -s /usr/bin/cc-oci-runtime.sh /usr/bin/cc-oci-runtime
+
+Note further that these commands will need to be re-run *every time a system update installs a new version of the runtime*.
+
+See: https://github.com/01org/cc-oci-runtime/blob/master/documentation/Installing-Clear-Containers-on-ClearLinux.md
+
+Older versions of Clear Linux::
 
   # Tell docker to run the helper script as the runtime.
   # This script will launch the real runtime with the correct arguments.
