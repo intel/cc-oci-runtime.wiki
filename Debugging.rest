@@ -54,8 +54,12 @@ Docker on Clear Linux now auto-detects which runtime to used based on the underl
 
 This complicates enabling debugging slightly since the ``cc-oci-runtime.sh`` helper script cannot be configured to be used. Instead, you must run the commands below::
 
+  # Ensure that when docker calls the runtime, it actually loads the helper script (which will run the runtime)
   $ sudo mv /usr/bin/cc-oci-runtime /usr/bin/cc-oci-runtime.REAL
   $ sudo ln -s /usr/bin/cc-oci-runtime.sh /usr/bin/cc-oci-runtime
+
+  # Tell the helper script to call the real runtime binary
+  $ sudo sed -i 's/^runtime=\"\(.*\)\"/runtime="\1.REAL"/g' /usr/bin/cc-oci-runtime.sh
 
 Note further that these commands will need to be re-run *every time a system update installs a new version of the runtime*.
 
