@@ -1,16 +1,17 @@
+Change release process, instead create a release candidate we can test the HEAD what will  be the last commit using new autoamted obs package generation we can generate and test commits   based on HEAD.
+
 - [ ] Test the HEAD commit of the master branch using the tests included in the source code within the ```tests/``` directory.
 - [ ] Run Coverity Scan on HEAD commit and ensure no medium or high severity issues are reported.
-- [ ] Tag and release as a release candidate the HEAD commit of the master.
 - [ ] Update ```versions.txt``` with package versions used by the release and the cc-oci-runtime.
-- [ ] Update ```configure.ac``` with the ```cc-oci-runtime``` version tagged.
-- [ ] Generate OBS packages using latest public release candidate.
+- [ ] Generate OBS packages based on HEAD.
 - [ ] Test OBS packages
 	- [ ] Manual tests
 		- [ ] Installation test.
 		- [ ] Package signature test.
 	- [ ] Automated tests
 		- [ ] Integration tests included in the source code under the tests/integration directory.
-- [ ] Tag release using the same commit of the latest release candidate.
+- [ ] Update ```configure.ac``` with the ```cc-oci-runtime``` version tagged.
+- [ ] Tag release using new version.
 - [ ] Write release notes:
   - [ ] Brief summary of known issues, pointing to the appropriate Issues/PRs.
   - [ ] Version of Docker (ideally range of versions, or "up to version X") supported by the release.
