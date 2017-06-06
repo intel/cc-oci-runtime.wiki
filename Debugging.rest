@@ -86,7 +86,7 @@ Apply changes
 ::
 
   $ sudo systemctl daemon-reload
-  $ sudo systemctl restart docker-cor
+  $ sudo systemctl restart docker
 
 Generate debug output 
 =====================
