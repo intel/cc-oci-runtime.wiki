@@ -71,17 +71,8 @@ Older versions of Clear Linux::
   # This script will launch the real runtime with the correct arguments.
   $ sudo sed -i -e 's!cor=cc-oci-runtime !cor=cc-oci-runtime.sh !g' /lib/systemd/system/docker-cor.service
 
-Centos 7
---------
-
-::
-
-  # Tell docker to run the helper script as the runtime.
-  # This script will launch the real runtime with the correct arguments.
-  $ sudo sed -i -e 's!cor=cc-oci-runtime !cor=cc-oci-runtime.sh !g' /lib/systemd/system/docker.service
-
-Other distributions
--------------------
+Other distributions (including CentOS 7 and RHEL 7)
+---------------------------------------------------
 
 ::
 
