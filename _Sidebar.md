@@ -2,7 +2,7 @@
 * [[Installation]]
   * [Clear Linux](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Clear-Linux)
   * [CentOS](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Centos-7)
-  * [Fedora](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Fedora-25)
+  * [Fedora](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Fedora)
   * [Ubuntu](/01org/cc-oci-runtime/wiki/Installing-Clear-Containers-on-Ubuntu-16.10)
 * [[Debugging]]
 * [[Limitations-2.1.0]]
