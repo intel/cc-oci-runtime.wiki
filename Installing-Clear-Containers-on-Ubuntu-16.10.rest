@@ -1,3 +1,3 @@
 Please follow the instructions on the next link:
 
-`Installing Clear Containers on Ubuntu <https://github.com/01org/cc-oci-runtime/blob/master/documentation/Installing-Clear-Containers-on-Ubuntu.md>`_
+`Installing Clear Containers on Ubuntu 16.04, 16.10 and 17.04 <https://github.com/01org/cc-oci-runtime/blob/master/documentation/Installing-Clear-Containers-on-Ubuntu.md>`_
