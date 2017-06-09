@@ -1,4 +1,4 @@
 Please follow the instructions on the next link:
 
-`Installing Clear Containers on Fedora 24 and 25 <https://github.com/01org/cc-oci-runtime/blob/master/documentation/Installing-Clear-Containers-on-Fedora.md>`_
+`Installing Clear Containers on Fedora 24, 25 and 26 <https://github.com/01org/cc-oci-runtime/blob/master/documentation/Installing-Clear-Containers-on-Fedora.md>`_
 
