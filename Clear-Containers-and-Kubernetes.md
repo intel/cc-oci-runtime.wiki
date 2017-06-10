@@ -128,7 +128,7 @@ WantedBy=multi-user.target" > /etc/systemd/system/crio.service'
 We need to install a Clear Containers customized CRI-O configuration file:
 
 ```
-# wget https://gist.githubusercontent.com/sameo/178398d932fe332f25d894f3ff9b02bb/raw/7dfe8a0e295803328cd890a687458c6c351be2db/ocid-cor.conf -O /etc/ocid/ocid.conf
+# wget https://gist.githubusercontent.com/sameo/178398d932fe332f25d894f3ff9b02bb/raw/6b61dbb3ada93b4546da84342376e01168901e00/crio-cor.conf -O /etc/crio/crio.conf
 ```
 
 5. Enable and start ocid
