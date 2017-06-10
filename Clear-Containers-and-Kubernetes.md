@@ -7,7 +7,7 @@ Running Kubernetes on top of Clear Containers 2.1
 * [Clear Containers as a bare metal runtime for Kubernetes](#clear-containers-as-a-bare-metal-runtime-for-kubernetes)
    * [Requirements](#requirements)
    * [Install Kubernetes 1.6](#install-kubernetes-16)
-   * [Install Clear Containers 2.1.4](#install-clear-containers-214)
+   * [Install Clear Containers](#install-clear-containers)
    * [Install CRI-O](#install-cri-o)
    * [Install runc 1.0.0-rc3](#install-runc-100-rc3)
    * [Configure, start and stop the Kubernetes cluster](#configure-start-and-stop-the-kubernetes-cluster)
@@ -55,7 +55,7 @@ EOF
 # apt-get install -y docker.io kubelet kubeadm kubectl kubernetes-cni
 ```
 
-### Install Clear Containers 2.1.4
+### Install Clear Containers
 
 ```
 # sh -c "echo 'deb http://download.opensuse.org/repositories/home:/clearlinux:/preview:/clear-containers-2.1/xUbuntu_$(lsb_release -rs)/ /' >> /etc/apt/sources.list.d/cc-oci-runtime.list"
@@ -93,12 +93,12 @@ Description=OCI-based implementation of Kubernetes Container Runtime Interface
 Documentation=https://github.com/kubernetes-incubator/cri-o
 
 [Service]
-ExecStart=/usr/local/bin/ocid --debug
+ExecStart=/usr/local/bin/crio --debug
 Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target" > /etc/systemd/system/ocid.service'
+WantedBy=multi-user.target" > /etc/systemd/system/crio.service'
 ```
 
 **IMPORTANT NOTE:** If you're running behind a proxy, you'll need to specify that through environment variables. For example:
@@ -114,13 +114,13 @@ Description=OCI-based implementation of Kubernetes Container Runtime Interface
 Documentation=https://github.com/kubernetes-incubator/cri-o
 
 [Service]
-ExecStart=/usr/local/bin/ocid --debug
+ExecStart=/usr/local/bin/crio --debug
 Environment="HTTP_PROXY=http://myproxy.example.com:8080" "NO_PROXY=example.com,.example.com,localhost"
 Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target" > /etc/systemd/system/ocid.service'
+WantedBy=multi-user.target" > /etc/systemd/system/crio.service'
 ```
 
 4. Install the CRI-O configuration file
@@ -135,8 +135,8 @@ We need to install a Clear Containers customized CRI-O configuration file:
 
 ```
 # systemctl daemon-reload
-# systemctl enable ocid
-# systemctl start ocid
+# systemctl enable crio
+# systemctl start crio
 ```
 
 ### Install runc 1.0.0-rc3
@@ -162,7 +162,7 @@ Environment=\"KUBELET_SYSTEM_PODS_ARGS=--pod-manifest-path=/etc/kubernetes/manif
 Environment=\"KUBELET_NETWORK_ARGS=--network-plugin=cni --cni-conf-dir=/etc/cni/net.d --cni-bin-dir=/opt/cni/bin\"
 Environment=\"KUBELET_DNS_ARGS=--cluster-dns=10.96.0.10 --cluster-domain=cluster.local\"
 Environment=\"KUBELET_AUTHZ_ARGS=--authorization-mode=Webhook --client-ca-file=/etc/kubernetes/pki/ca.crt\"
-Environment=\"KUBELET_EXTRA_ARGS=--enable-cri --container-runtime=remote --container-runtime-endpoint=/var/run/ocid.sock --runtime-request-timeout=30m\"
+Environment=\"KUBELET_EXTRA_ARGS=--enable-cri --container-runtime=remote --container-runtime-endpoint=/var/run/crio.sock --runtime-request-timeout=30m\"
 ExecStart=
 ExecStart=/usr/bin/kubelet \$KUBELET_KUBECONFIG_ARGS \$KUBELET_SYSTEM_PODS_ARGS \$KUBELET_NETWORK_ARGS \$KUBELET_DNS_ARGS \$KUBELET_AUTHZ_ARGS \$KUBELET_EXTRA_ARGS" > /etc/systemd/system/kubelet.service.d/10-kubeadm.conf'
 ```
