@@ -79,10 +79,10 @@ EOF
 # go get github.com/cpuguy83/go-md2man
 # cd $GOPATH/src/github.com/kubernetes-incubator/cri-o
 # make && make install
-# mkdir /etc/ocid
+# mkdir /etc/crio
 # mkdir /etc/containers
 # mkdir /var/lib/etcd
-# cp seccomp.json /etc/ocid/
+# cp seccomp.json /etc/crio/
 # cp test/policy.json /etc/containers/
 ```
 
@@ -131,7 +131,7 @@ We need to install a Clear Containers customized CRI-O configuration file:
 # wget https://gist.githubusercontent.com/sameo/178398d932fe332f25d894f3ff9b02bb/raw/6b61dbb3ada93b4546da84342376e01168901e00/crio-cor.conf -O /etc/crio/crio.conf
 ```
 
-5. Enable and start ocid
+5. Enable and start crio
 
 ```
 # systemctl daemon-reload
@@ -153,7 +153,7 @@ CRI-O 0.2+ needs a runtime that supports at least version 1.0.0-rc5 of the OCI s
 ### Configure, start and stop the Kubernetes cluster
 
 
-1. Modify the kubelet systemd service for kubelete to use ocid
+1. Modify the kubelet systemd service for kubelete to use crio
 
 ```
 # sh -c 'echo "[Service]
