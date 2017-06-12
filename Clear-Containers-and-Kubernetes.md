@@ -78,6 +78,8 @@ EOF
 # go get github.com/kubernetes-incubator/cri-o
 # go get github.com/cpuguy83/go-md2man
 # cd $GOPATH/src/github.com/kubernetes-incubator/cri-o
+# git branch --track kube-1.6.x origin/kube-1.6.x 
+# git checkout kube-1.6.x
 # make && make install
 # mkdir /etc/crio
 # mkdir /etc/containers
