@@ -8,9 +8,9 @@ Carlos ([jcvenegas](https://github.com/jcvenegas)) is current lead for the proje
 |------|-----|
 | June12  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + James ([jodh-intel](https://github.com/jodh-intel)) |
 | June19  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Archana ([amshinde](https://github.com/amshinde)) |
-| June26  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Damien ([dlespiau](https://github.com/dlespiau)) |
+| June26  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Sebastien ([sboeuf](https://github.com/sboeuf)) |
 | July3  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Julio ([devimc](https://github.com/devimc)) |
-| July10  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Sebastien ([sboeuf](https://github.com/sboeuf)) |
+| July10  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Damien ([dlespiau](https://github.com/dlespiau))
 | July17  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Graham ([gwhaley](https://github.com/gwhaley)) |
 | July24  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Samuel ([sameo](https://github.com/sameo)) |
 | July31  | Carlos ([jcvenegas](https://github.com/jcvenegas)) + Geronimo ([gorozco1](https://github.com/gorozco1)) |
