@@ -180,7 +180,7 @@ We will use `kubeadm` for bringing the Kubernetes master up, through a wrapper s
 
 ```
 # wget https://gist.githubusercontent.com/sameo/cf92f65ae54a87807ed294f3de658bcf/raw/95d9a66a2268b779dbb25988541136d1ed2fbfe2/flannel.yaml -O /etc/kubernetes/flannel.yaml
-# wget https://gist.githubusercontent.com/sameo/c2ae717bb8404068235164572acff16d/raw/8e3f2c60b565e9e3cd49d71a0e01d55fea0f9797/k8s-bring-up.sh -O ~/k8s-bring-up.sh
+# wget https://gist.githubusercontent.com/sameo/c2ae717bb8404068235164572acff16d/raw/cd3e3bb2f6d534addb2a3312e784ef9090bca9e8/k8s-bring-up.sh -O ~/k8s-bring-up.sh
 # chmod a+x ~/k8s-bring-up.sh
 # ~/k8s-bring-up.sh
 [kubeadm] WARNING: kubeadm is in beta, please do not use it for production clusters.
@@ -233,7 +233,6 @@ serviceaccount "calico-policy-controller" created
 configmap "kube-flannel-cfg" created
 daemonset "kube-flannel-ds" created
 Done.
-Restarting kube-dns...Done.
 
 ```
 
@@ -253,7 +252,7 @@ Unfortunately, CRI-O is not completely cleaned up when getting called by `kubead
 Both `kubeadm reset` and the additional CRI-O cleanup are combined in one script:
 
 ```
-# wget https://gist.githubusercontent.com/sameo/de7830848f3a65535f4e9660277f766f/raw/33e100625178df90098df66f391f97802e2eb224 ~/k8s-tear-down.sh
+# wget https://gist.githubusercontent.com/sameo/de7830848f3a65535f4e9660277f766f/raw/610fbf8d214b1e224f1b3197eff55d60a256ce92/k8s-tear-down.sh ~/k8s-tear-down.sh
 # chmod a+x ~/k8s-tear-down.sh
 # ~/k8s-tear-down.sh
 ```
