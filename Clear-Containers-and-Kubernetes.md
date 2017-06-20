@@ -148,7 +148,7 @@ CRI-O 0.2+ needs a runtime that supports at least version 1.0.0-rc5 of the OCI s
 ```
 # go get -u github.com/opencontainers/runc
 # cd $GOPATH/src/github.com/opencontainers/runc
-# git reset --hard v1.0.0-rc3
+# git reset --hard cf630c6ae8dc83dc9520a23fd54faa0d485b4ac3
 # make && make install
 ```
 
