@@ -130,7 +130,7 @@ WantedBy=multi-user.target" > /etc/systemd/system/crio.service'
 We need to install a Clear Containers customized CRI-O configuration file:
 
 ```
-# wget https://gist.githubusercontent.com/sameo/5db12babc44c8195eac49d6d8817dcbc/raw/fb84b31b270f0ca03cfcd042e3d2dc3aacacfbf7/crio.conf -O /etc/crio/crio.conf
+# wget https://gist.githubusercontent.com/sameo/5db12babc44c8195eac49d6d8817dcbc/raw/8b72990230f4e5f4132566081542dc12e9919248/crio.conf -O /etc/crio/crio.conf
 ```
 
 5. Enable and start crio
