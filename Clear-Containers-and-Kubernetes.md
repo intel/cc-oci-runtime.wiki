@@ -252,7 +252,7 @@ Unfortunately, CRI-O is not completely cleaned up when getting called by `kubead
 Both `kubeadm reset` and the additional CRI-O cleanup are combined in one script:
 
 ```
-# wget https://gist.githubusercontent.com/sameo/de7830848f3a65535f4e9660277f766f/raw/efaf37bb56b5dea18e0b54790bf13beec722fa88/k8s-tear-down.sh ~/k8s-tear-down.sh
+# wget https://gist.githubusercontent.com/sameo/de7830848f3a65535f4e9660277f766f/raw/efaf37bb56b5dea18e0b54790bf13beec722fa88/k8s-tear-down.sh -O ~/k8s-tear-down.sh
 # chmod a+x ~/k8s-tear-down.sh
 # ~/k8s-tear-down.sh
 ```
