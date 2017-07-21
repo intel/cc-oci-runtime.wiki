@@ -1,4 +1,4 @@
-Change release process, instead create a release candidate we can test the HEAD what will  be the last commit using new autoamted obs package generation we can generate and test commits   based on HEAD.
+Change release process, instead create a release candidate we can test the HEAD what will  be the last commit using new automated obs package generation we can generate and test commits   based on HEAD.
 
 - [ ] Test the HEAD commit of the master branch using the tests included in the source code within the ```tests/``` directory.
 - [ ] Run Coverity Scan on HEAD commit and ensure no medium or high severity issues are reported.
