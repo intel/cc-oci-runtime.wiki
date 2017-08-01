@@ -34,10 +34,8 @@ Add debug options to configuration file
 
   # Create the config file containing the extra command-line arguments to be
   # passed to the real runtime.
+  $ export logdir=/run/cc-oci-runtime
   $ cat << EOT | sudo tee -a /etc/cc-oci-runtime/cc-oci-runtime.sh.cfg
-  --debug
-  --global-log
-  $logdir/cc-oci-runtime.log
   --hypervisor-log-dir
   $logdir
   EOT
