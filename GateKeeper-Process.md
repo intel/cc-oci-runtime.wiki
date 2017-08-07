@@ -1,4 +1,6 @@
-If you are a Gatekeeper for a particular week (check the [[GateKeeper Schedule|GateKeeper-Schedule]]), here are the activities you will be involved in:
+The current maintainers for this repository are listed in the [[GateKeeper Schedule|GateKeeper-Schedule]].
+
+Here are the activities they will be involved in:
 
 - Review the open [pull requests](https://github.com/01org/cc-oci-runtime/pulls).
   - See [[PR Review HOWTO|PR-Review-HOWTO]].
