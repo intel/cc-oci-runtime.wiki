@@ -90,6 +90,11 @@ Hence, the following items are not supported:
 - docker run --cpus= is not supported 
 - docker update
 
+Virtualized environments
+--------------
+- Run containers under VMware* is not supported. See https://github.com/01org/cc-oci-runtime/issues/666
+- Run containers under Hyper-V* is not supported. See https://github.com/01org/cc-oci-runtime/issues/1053
+
 Miscellaneous
 -------------
 
