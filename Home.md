@@ -1,3 +1,9 @@
+---
+
+:warning: **Project now in maintenance mode. Users are encouraged to switch to [the new runtime](https://github.com/clearcontainers/runtime)** :warning:
+
+---
+
 Welcome to the [cc-oci-runtime](/01org/cc-oci-runtime) wiki!
 
 The pages on the right contain information to help you understand and use `cc-oci-runtime`.
