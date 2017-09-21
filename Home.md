@@ -1,8 +1,13 @@
 ---
 
-:warning: **Project now in maintenance mode** :warning:
+:warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning:
 
-:warning: Users are encouraged to switch to [the new runtime](https://github.com/clearcontainers/runtime) :warning:
+**Project now in maintenance mode**
+
+Users are encouraged to switch to [the new runtime](https://github.com/clearcontainers/runtime).
+
+:warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning:
+
 
 ---
 
