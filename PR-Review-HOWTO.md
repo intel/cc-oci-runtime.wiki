@@ -44,9 +44,11 @@ This document attempts to capture some of the points to consider when reviewing 
     - Could someone with minimal exposure to the codebase guess at what it is doing? (hint: they should be able to).
 
 - Documentation
-  - Does this change require an update to the `README` or design docs?
+  - Does this change require an update to the `README`(s) / architecture docs?
   - Is the code sufficiently well commented?
   - Are all functions documented (or for `go` are they purpose obvious?)
+  - Does the document update need to be applied to any other documents
+    (for example, when a PR updates an installation guide, those same changes may need to be applied to one or more of the other installation guides!)
 
 - Logging and Debugging
   - Could this code be debugged from a logfile if it failed?
